@@ -2,22 +2,14 @@
 .stage {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
   z-index: 1;
-  transition: transform .9s cubic-bezier(.22, 1, .36, 1);
 }
-.sheet-in .stage { transform: translateY(-9%); }
 
 .card {
-  --w: min(90vw, 432px, calc((100dvh - 90px) * 9 / 16));
   position: relative;
-  width: var(--w);
-  aspect-ratio: 9 / 16;
-  border-radius: 30px;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
-  border: 4px solid var(--white);
-  box-shadow: 0 30px 60px rgba(30, 0, 6, .55), 0 0 0 4px var(--green);
   background: #c9a882;
   animation: jelly-in 1.1s linear both;
 }
@@ -128,9 +120,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .card, .card.bounce, .lights i { animation: none; }
-  .stage, .sheet, .sheet > * { transition: none !important; }
-}
-
-@media (max-height: 700px) {
-  .sheet-in .stage { transform: translateY(-5%); }
+  .sheet, .sheet > * { transition: none !important; }
 }
