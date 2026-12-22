@@ -1,0 +1,51 @@
+.app {
+  position: relative;
+  width: min(100%, 480px);
+  height: 100vh;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: radial-gradient(120% 80% at 50% 30%, #e0203c 0%, var(--red-deep) 55%, var(--night) 100%);
+}
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+
+.lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+  border-top: 2px solid #0d5c2a;
+  z-index: 5;
+  pointer-events: none;
+}
+.lights i {
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--c);
+  box-shadow: 0 0 10px 2px var(--c);
+  animation: twinkle 1.4s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes twinkle { to { opacity: .35; box-shadow: none; } }
+
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  z-index: 10;
+  translate: -50% -80px;
+  opacity: 0;
+  white-space: nowrap;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--green);
+  font-weight: 800;
+  font-size: .9rem;
+  transition: translate .4s cubic-bezier(.3, 1.5, .5, 1), opacity .3s;
+}
+.toast.show { translate: -50% 0; opacity: 1; }
