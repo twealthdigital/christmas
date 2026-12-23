@@ -16,30 +16,6 @@
 @keyframes clear-red { to { opacity: 0; } }
 .home .snow { z-index: 1; }
 
-.intro {
-  position: relative;
-  z-index: 2;
-  margin-bottom: auto; /* stays at the top, above Santa */
-  padding: 22dvh 16px 0; /* sits below the snow cloud */
-  transition: padding-top .45s cubic-bezier(.22, 1, .36, 1);
-  animation: pop .6s .3s cubic-bezier(.3, 1.6, .5, 1) both;
-}
-.intro h1 {
-  font-family: "Segoe UI Black", "Arial Black", var(--font);
-  font-size: min(13.5vw, 4rem);
-  line-height: 1.02;
-  font-weight: 900;
-  letter-spacing: -.02em;
-  /* the letters are filled with the cloud texture */
-  color: transparent;
-  background: url("../assets/images/cloud-text.webp") center / 230px repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 4px 0 rgba(90, 0, 16, .55));
-  transition: font-size .45s cubic-bezier(.22, 1, .36, 1);
-}
-.intro p { max-width: 28ch; margin: 10px auto 0; font-size: 1rem; line-height: 1.45; text-wrap: balance; color: #ffdfe3; }
-
 .cloud {
   position: absolute;
   top: 0;
@@ -57,11 +33,8 @@
 }
 @keyframes drift { from { translate: -3% 0; } to { translate: 3% 0; } }
 
-/* keyboard open: cloud tucks away and the text moves up */
+/* keyboard open: cloud tucks away and Santa moves up */
 .home.typing .cloud { transform: translateY(-76%); }
-.home.typing .intro { padding-top: 56px; }
-.home.typing .intro h1 { font-size: min(9vw, 2.4rem); }
-
 .santa {
   position: relative;
   z-index: 2;
@@ -70,7 +43,8 @@
   width: 100%;
   object-fit: cover;
   object-position: top; /* face stays, the sheet crops his body */
-  margin: 6px 0 -26px;
+  margin: 17dvh 0 -26px; /* hat sits just under the fur trim */
+  transition: margin-top .45s cubic-bezier(.22, 1, .36, 1);
   filter: drop-shadow(0 14px 24px rgba(40, 0, 8, .45));
   animation: peek .9s .35s cubic-bezier(.3, 1.4, .5, 1) both;
 }
@@ -167,6 +141,9 @@
 
 /* while typing the sheet rises just above the keyboard */
 .sheet.typing { padding-bottom: calc(var(--kb, 30dvh) + 16px); }
+.sheet.typing h1 { margin-bottom: 10px; }
+
+.home.typing .santa { margin-top: 48px; }
 
 /* short phones: smaller Santa so his face is never cut */
 @media (max-height: 700px) {
@@ -177,11 +154,11 @@
     mask-image: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000);
   }
   .home.typing .santa { width: 46%; }
-  .home.typing .intro p { display: none; }
+  .sheet.typing p { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
   .santa, .sheet, .result, .cloud, .ask input.shake { animation: none; }
-  .enter, .sheet, .cloud, .intro, .intro h1 { transition: none; }
+  .enter, .sheet, .cloud, .santa { transition: none; }
 }
