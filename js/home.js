@@ -10,13 +10,27 @@ const form = document.getElementById("ask");
 const input = document.getElementById("kid");
 const button = document.getElementById("enter");
 
-// make the sheet tall as soon as the input is tapped
+// lift the sheet to the keyboard level
 const sheet = document.querySelector(".sheet");
-const openSheet = () => sheet.classList.add("typing");
+const fullHeight = window.innerHeight;
+
+function openSheet() {
+  const view = window.visualViewport;
+  let keyboard = view ? window.innerHeight - view.height - view.offsetTop : 0;
+  // some phones shrink the page themselves, so no extra lift is needed
+  if (fullHeight - window.innerHeight > 120) keyboard = 0;
+  else if (keyboard < 120) keyboard = Math.round(window.innerHeight * 0.29);
+  sheet.style.setProperty("--kb", keyboard + "px");
+  sheet.classList.add("typing");
+}
 const closeSheet = () => sheet.classList.remove("typing");
 
-input.addEventListener("focus", openSheet);
+// open on click, not focus: moving the input mid tap stops the keyboard from showing
 input.addEventListener("click", openSheet);
+const refit = () => sheet.classList.contains("typing") && openSheet();
+window.visualViewport?.addEventListener("resize", refit);
+window.addEventListener("resize", refit);
+
 // only tapping the background or Santa brings it back down
 document.addEventListener("pointerdown", (e) => {
   if (!e.target.matches(".home, .santa")) return;

@@ -15,12 +15,15 @@
     <canvas class="snow" id="snow" aria-hidden="true"></canvas>
     <div class="lights" id="lights" aria-hidden="true"></div>
 
+    <header class="intro">
+      <h1>Santa wants to know</h1>
+      <p>Are you on the naughty list? Type your name and press enter.</p>
+    </header>
+
     <img class="santa" src="assets/images/santa.webp" alt="Father Christmas">
 
     <section class="sheet" aria-live="polite">
       <form class="ask" id="ask" autocomplete="off" novalidate>
-        <h1>Santa wants to know</h1>
-        <p>Are you on the naughty list? Type your name and press enter.</p>
         <input id="kid" type="text" placeholder="Your name" maxlength="20" enterkeyhint="enter" aria-label="Your name">
         <button class="enter" id="enter" type="submit">
           <span>Enter</span>

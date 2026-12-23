@@ -16,6 +16,16 @@
 @keyframes clear-red { to { opacity: 0; } }
 .home .snow { z-index: 1; }
 
+.intro {
+  position: relative;
+  z-index: 2;
+  margin-bottom: auto; /* stays at the top, above Santa */
+  padding: 56px 24px 0;
+  animation: pop .6s .3s cubic-bezier(.3, 1.6, .5, 1) both;
+}
+.intro h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.15; font-weight: 900; }
+.intro p { max-width: 28ch; margin: 10px auto 0; font-size: 1rem; line-height: 1.45; text-wrap: balance; color: #ffdfe3; }
+
 .santa {
   position: relative;
   z-index: 2;
@@ -37,8 +47,7 @@
   z-index: 3;
   flex-shrink: 0;
   padding: 8px 24px calc(30px + env(safe-area-inset-bottom));
-  min-height: 0%;
-  transition: min-height .4s cubic-bezier(.22, 1, .36, 1);
+  transition: padding-bottom .35s cubic-bezier(.22, 1, .36, 1);
   background: var(--white);
   color: var(--night);
   animation: sheet-up .8s .15s cubic-bezier(.22, 1, .36, 1) both;
@@ -122,9 +131,8 @@
 .result p { margin-bottom: 4px; font-size: 1.1rem; font-weight: 800; color: var(--green); }
 @keyframes pop { from { opacity: 0; transform: scale(.7); } }
 
-/* tall sheet while typing, so the keyboard never covers the form */
-.sheet.typing { min-height: 74%; }
-@media (max-height: 700px) { .sheet.typing { min-height: 83%; } }
+/* while typing the sheet rises just above the keyboard */
+.sheet.typing { padding-bottom: calc(var(--kb, 30dvh) + 16px); }
 
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
