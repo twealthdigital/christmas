@@ -20,11 +20,24 @@
   position: relative;
   z-index: 2;
   margin-bottom: auto; /* stays at the top, above Santa */
-  padding: 31dvh 24px 0; /* sits below the snow cloud */
+  padding: 22dvh 16px 0; /* sits below the snow cloud */
   transition: padding-top .45s cubic-bezier(.22, 1, .36, 1);
   animation: pop .6s .3s cubic-bezier(.3, 1.6, .5, 1) both;
 }
-.intro h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.15; font-weight: 900; }
+.intro h1 {
+  font-family: "Segoe UI Black", "Arial Black", var(--font);
+  font-size: min(13.5vw, 4rem);
+  line-height: 1.02;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  /* the letters are filled with the cloud texture */
+  color: transparent;
+  background: url("../assets/images/cloud-text.webp") center / 230px repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 4px 0 rgba(90, 0, 16, .55));
+  transition: font-size .45s cubic-bezier(.22, 1, .36, 1);
+}
 .intro p { max-width: 28ch; margin: 10px auto 0; font-size: 1rem; line-height: 1.45; text-wrap: balance; color: #ffdfe3; }
 
 .cloud {
@@ -45,13 +58,15 @@
 
 /* keyboard open: cloud tucks away and the text moves up */
 .home.typing .cloud { transform: translateY(-76%); }
-.home.typing .intro { padding-top: 64px; }
+.home.typing .intro { padding-top: 56px; }
+.home.typing .intro h1 { font-size: min(9vw, 2.4rem); }
 
 .santa {
   position: relative;
   z-index: 2;
   align-self: center;
-  width: 106%;
+  width: 118%;
+  left: 4%; /* keeps the hat pompom on screen */
   max-width: none;
   flex-shrink: 1;
   min-height: 0;
@@ -158,5 +173,5 @@
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
   .santa, .sheet, .result, .cloud, .ask input.shake { animation: none; }
-  .enter, .sheet, .cloud, .intro { transition: none; }
+  .enter, .sheet, .cloud, .intro, .intro h1 { transition: none; }
 }
