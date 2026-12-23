@@ -10,7 +10,7 @@
 
   sheet.innerHTML = `
     <h1 class="title" style="--i:0">${text.title}</h1>
-    <button class="cta" id="cta" type="button" style="--i:1">${text.button}</button>`;
+    <div id="gift" style="--i:1"></div>`;
 
   App.lights(document.getElementById("lights"));
   startSnow(document.getElementById("snow"));
@@ -47,21 +47,24 @@
 
   card.addEventListener("click", () => { if (finished) bounce(); });
 
-  const cta = document.getElementById("cta");
-  cta.addEventListener("click", () => {
-    // start the red circle from the centre of the button
-    const box = cta.getBoundingClientRect();
-    const frame = app.getBoundingClientRect();
-    wipe.style.setProperty("--x", box.left - frame.left + box.width / 2 + "px");
-    wipe.style.setProperty("--y", box.top - frame.top + box.height / 2 + "px");
-    wipe.classList.add("open");
-    cta.disabled = true;
-    setTimeout(() => { location.href = "home.html"; }, 850);
+  const slider = createGiftSlider(document.getElementById("gift"), {
+    label: text.button,
+    onComplete(knob) {
+      // let the box finish opening, then spread red from it
+      setTimeout(() => {
+        const box = knob.getBoundingClientRect();
+        const frame = app.getBoundingClientRect();
+        wipe.style.setProperty("--x", box.left - frame.left + box.width / 2 + "px");
+        wipe.style.setProperty("--y", box.top - frame.top + box.height / 2 + "px");
+        wipe.classList.add("open");
+        setTimeout(() => { location.href = "home.html"; }, 850);
+      }, 250);
+    }
   });
 
   // reset when the user comes back with the back button
   addEventListener("pageshow", () => {
     wipe.classList.remove("open");
-    cta.disabled = false;
+    slider.reset();
   });
 })();
