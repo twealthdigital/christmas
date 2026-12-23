@@ -1,4 +1,4 @@
-window.startSnow = function (canvas) {
+window.startSnow = function (canvas, count = 55) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ctx = canvas.getContext("2d");
   let w, h, flakes;
@@ -10,7 +10,7 @@ window.startSnow = function (canvas) {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    flakes = Array.from({ length: 55 }, () => ({
+    flakes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: Math.random() * 2.2 + 0.6,
