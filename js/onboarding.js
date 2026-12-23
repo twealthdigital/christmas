@@ -5,15 +5,12 @@
   const card = document.getElementById("card");
   const video = document.getElementById("intro");
   const sheet = document.getElementById("sheet");
-  const sound = document.getElementById("sound");
+  const wipe = document.getElementById("wipe");
   const text = window.ONBOARDING_CONTENT;
 
   sheet.innerHTML = `
-    <span class="badge" style="--i:0">${text.badge}</span>
-    <h1 class="title" style="--i:1">${text.title}</h1>
-    <p class="lead" style="--i:2">${text.lead}</p>
-    <button class="cta" id="cta" type="button" style="--i:3">${text.button}</button>
-    <button class="link" id="how" type="button" style="--i:4">${text.link}</button>`;
+    <h1 class="title" style="--i:0">${text.title}</h1>
+    <button class="cta" id="cta" type="button" style="--i:1">${text.button}</button>`;
 
   App.lights(document.getElementById("lights"));
   startSnow(document.getElementById("snow"));
@@ -31,7 +28,6 @@
     if (finished) return;
     finished = true;
     card.classList.add("still");
-    sound.hidden = true;
     showSheet();
     bounce();
   }
@@ -49,13 +45,23 @@
   let watchdog = setTimeout(finish, 6000);
   video.addEventListener("ended", () => clearTimeout(watchdog));
 
-  sound.addEventListener("click", () => {
-    video.muted = !video.muted;
-    sound.setAttribute("aria-pressed", String(!video.muted));
-    sound.setAttribute("aria-label", video.muted ? "Turn sound on" : "Turn sound off");
+  card.addEventListener("click", () => { if (finished) bounce(); });
+
+  const cta = document.getElementById("cta");
+  cta.addEventListener("click", () => {
+    // start the red circle from the centre of the button
+    const box = cta.getBoundingClientRect();
+    const frame = app.getBoundingClientRect();
+    wipe.style.setProperty("--x", box.left - frame.left + box.width / 2 + "px");
+    wipe.style.setProperty("--y", box.top - frame.top + box.height / 2 + "px");
+    wipe.classList.add("open");
+    cta.disabled = true;
+    setTimeout(() => { location.href = "home.html"; }, 850);
   });
 
-  card.addEventListener("click", () => { if (finished) bounce(); });
-  document.getElementById("cta").addEventListener("click", () => App.toast(text.buttonMessage));
-  document.getElementById("how").addEventListener("click", () => App.toast(text.linkMessage));
+  // reset when the user comes back with the back button
+  addEventListener("pageshow", () => {
+    wipe.classList.remove("open");
+    cta.disabled = false;
+  });
 })();
