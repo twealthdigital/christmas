@@ -64,15 +64,12 @@
 .santa {
   position: relative;
   z-index: 2;
-  align-self: center;
-  width: 118%;
-  left: 4%; /* keeps the hat pompom on screen */
-  max-width: none;
-  flex-shrink: 1;
+  flex: 1 1 0; /* fills the space between the text and the sheet */
   min-height: 0;
-  object-fit: contain;
-  object-position: bottom;
-  margin-bottom: -18px; /* his beard tucks behind the cut edge */
+  width: 100%;
+  object-fit: cover;
+  object-position: top; /* face stays, the sheet crops his body */
+  margin: 6px 0 -26px;
   filter: drop-shadow(0 14px 24px rgba(40, 0, 8, .45));
   animation: peek .9s .35s cubic-bezier(.3, 1.4, .5, 1) both;
 }
@@ -169,6 +166,18 @@
 
 /* while typing the sheet rises just above the keyboard */
 .sheet.typing { padding-bottom: calc(var(--kb, 30dvh) + 16px); }
+
+/* short phones: smaller Santa so his face is never cut */
+@media (max-height: 700px) {
+  .santa {
+    width: 66%;
+    align-self: center;
+    -webkit-mask-image: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000); /* soften the arm edges */
+    mask-image: linear-gradient(90deg, #0000, #000 12%, #000 88%, #0000);
+  }
+  .home.typing .santa { width: 46%; }
+  .home.typing .intro p { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
