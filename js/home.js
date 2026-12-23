@@ -10,6 +10,27 @@ const form = document.getElementById("ask");
 const input = document.getElementById("kid");
 const button = document.getElementById("enter");
 
+// lift the sheet above the phone keyboard
+const sheet = document.querySelector(".sheet");
+const fullHeight = window.innerHeight;
+const setKeyboard = (px) => sheet.style.setProperty("--kb", px + "px");
+
+function fitKeyboard() {
+  if (document.activeElement !== input) return setKeyboard(0);
+  // some phones already shrink the page for the keyboard
+  if (fullHeight - window.innerHeight > 120) return setKeyboard(0);
+  const view = window.visualViewport;
+  let height = view ? window.innerHeight - view.height - view.offsetTop : 0;
+  // keyboard drawn on top of the page without telling us: assume its size
+  if (height < 120) height = window.innerWidth <= 500 ? Math.round(window.innerHeight * 0.42) : 0;
+  setKeyboard(height);
+}
+
+input.addEventListener("focus", fitKeyboard);
+input.addEventListener("blur", () => setKeyboard(0));
+window.visualViewport?.addEventListener("resize", fitKeyboard);
+button.addEventListener("pointerdown", (e) => e.preventDefault()); // keep the keyboard up while tapping Enter
+
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = input.value.trim();

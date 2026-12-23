@@ -24,7 +24,7 @@
   min-height: 0;
   object-fit: contain;
   object-position: bottom;
-  margin-bottom: -34px; /* his beard tucks behind the sheet */
+  margin-bottom: -10px; /* his beard tucks behind the cut edge */
   filter: drop-shadow(0 14px 24px rgba(40, 0, 8, .45));
   animation: peek .9s .35s cubic-bezier(.3, 1.4, .5, 1) both;
 }
@@ -34,13 +34,23 @@
   position: relative;
   z-index: 3;
   flex-shrink: 0;
-  padding: 26px 24px calc(30px + env(safe-area-inset-bottom));
-  border-radius: 32px 32px 0 0;
-  border-top: 5px solid var(--green);
+  padding: 8px 24px calc(30px + env(safe-area-inset-bottom) + var(--kb, 0px));
+  transition: padding-bottom .35s cubic-bezier(.22, 1, .36, 1);
   background: var(--white);
   color: var(--night);
-  box-shadow: 0 -16px 40px rgba(30, 0, 6, .35);
   animation: sheet-up .8s .15s cubic-bezier(.22, 1, .36, 1) both;
+}
+/* calendar style cut edge along the top */
+.sheet::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: 24px;
+  background: var(--white);
+  -webkit-mask: radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
+  mask: radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
 }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 
@@ -105,5 +115,5 @@
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
   .santa, .sheet, .result, .ask input.shake { animation: none; }
-  .enter { transition: none; }
+  .enter, .sheet { transition: none; }
 }
