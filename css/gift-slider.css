@@ -2,7 +2,7 @@
   --p: 0;
   --x: 0px;
   position: relative;
-  height: 86px;
+  height: 64px;
   border-radius: 999px;
   background: rgba(255, 255, 255, .12);
   border: 2px solid var(--white);
@@ -14,7 +14,7 @@
   top: 3px;
   bottom: 3px;
   left: 3px;
-  width: calc(var(--x) + 76px);
+  width: calc(var(--x) + 54px);
   border-radius: 999px;
   background: linear-gradient(90deg, #b50a24, #f5283f);
   transition: width .5s cubic-bezier(.3, 1.4, .5, 1);
@@ -24,8 +24,8 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding-left: 66px;
-  font-size: 1.1rem;
+  padding-left: 44px;
+  font-size: 1rem;
   font-weight: 900;
   opacity: calc(1 - var(--p) * 1.8);
   pointer-events: none;
@@ -34,8 +34,8 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 76px;
-  height: 76px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   background: var(--white);
   touch-action: none;
@@ -43,7 +43,7 @@
   transform: translateX(var(--x));
   transition: transform .5s cubic-bezier(.3, 1.4, .5, 1);
 }
-.knob svg { width: 100%; height: 100%; padding: 8px; overflow: visible; pointer-events: none; }
+.knob svg { width: 100%; height: 100%; padding: 6px; overflow: visible; pointer-events: none; }
 .lid {
   transform-origin: 8px 31px;
   transform: translateY(calc(var(--p) * -15px)) rotate(calc(var(--p) * -28deg));

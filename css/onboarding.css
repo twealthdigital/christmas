@@ -74,7 +74,8 @@
 }
 .sheet-in .sheet > * { opacity: 1; transform: none; transition-delay: calc(.25s + var(--i) * .1s); }
 
-.title { margin-bottom: 24px; font-size: clamp(2.3rem, 11.5vw, 3.2rem); line-height: 1.05; font-weight: 900; }
+.title { margin-bottom: 8px; font-size: clamp(1.45rem, 7vw, 2rem); line-height: 1.15; font-weight: 900; white-space: nowrap; }
+.lead { max-width: 32ch; margin: 0 auto 22px; font-size: .92rem; line-height: 1.45; text-wrap: balance; color: #ffdfe3; }
 
 /* ---------- red expand into home ---------- */
 .wipe {

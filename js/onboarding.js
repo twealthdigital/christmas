@@ -10,7 +10,8 @@
 
   sheet.innerHTML = `
     <h1 class="title" style="--i:0">${text.title}</h1>
-    <div id="gift" style="--i:1"></div>`;
+    <p class="lead" style="--i:1">${text.lead}</p>
+    <div id="gift" style="--i:2"></div>`;
 
   App.lights(document.getElementById("lights"));
   startSnow(document.getElementById("snow"));
