@@ -20,11 +20,13 @@
   position: relative;
   z-index: 2;
   align-self: center;
-  width: min(88%, 390px);
+  width: 106%;
+  max-width: none;
+  flex-shrink: 1;
   min-height: 0;
   object-fit: contain;
   object-position: bottom;
-  margin-bottom: -10px; /* his beard tucks behind the cut edge */
+  margin-bottom: -18px; /* his beard tucks behind the cut edge */
   filter: drop-shadow(0 14px 24px rgba(40, 0, 8, .45));
   animation: peek .9s .35s cubic-bezier(.3, 1.4, .5, 1) both;
 }
@@ -34,8 +36,9 @@
   position: relative;
   z-index: 3;
   flex-shrink: 0;
-  padding: 8px 24px calc(30px + env(safe-area-inset-bottom) + var(--kb, 0px));
-  transition: padding-bottom .35s cubic-bezier(.22, 1, .36, 1);
+  padding: 8px 24px calc(30px + env(safe-area-inset-bottom));
+  min-height: 0%;
+  transition: min-height .4s cubic-bezier(.22, 1, .36, 1);
   background: var(--white);
   color: var(--night);
   animation: sheet-up .8s .15s cubic-bezier(.22, 1, .36, 1) both;
@@ -47,10 +50,17 @@
   left: 0;
   right: 0;
   bottom: calc(100% - 1px);
-  height: 24px;
+  height: 32px;
+  border-radius: 32px 32px 0 0; /* rounded corners, cuts only in the middle */
   background: var(--white);
-  -webkit-mask: radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
-  mask: radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
+  -webkit-mask:
+    linear-gradient(#000 0 0) left / calc(100% / 7 + 1px) 100% no-repeat,
+    linear-gradient(#000 0 0) right / calc(100% / 7 + 1px) 100% no-repeat,
+    radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
+  mask:
+    linear-gradient(#000 0 0) left / calc(100% / 7 + 1px) 100% no-repeat,
+    linear-gradient(#000 0 0) right / calc(100% / 7 + 1px) 100% no-repeat,
+    radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
 }
 @keyframes sheet-up { from { transform: translateY(100%); } }
 
@@ -111,6 +121,10 @@
 .result svg { width: 68px; height: 68px; margin: 0 auto 10px; }
 .result p { margin-bottom: 4px; font-size: 1.1rem; font-weight: 800; color: var(--green); }
 @keyframes pop { from { opacity: 0; transform: scale(.7); } }
+
+/* tall sheet while typing, so the keyboard never covers the form */
+.sheet.typing { min-height: 74%; }
+@media (max-height: 700px) { .sheet.typing { min-height: 83%; } }
 
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
