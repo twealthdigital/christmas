@@ -43,14 +43,15 @@
 .cloud {
   position: absolute;
   top: 0;
-  left: -25%;
+  left: -6%;
   z-index: 2;
-  width: 150%;
+  width: 112%;
   max-width: none;
   height: 25dvh;
   object-fit: cover;
   object-position: bottom;
   pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(60, 0, 12, .35));
   transition: transform .45s cubic-bezier(.22, 1, .36, 1);
   animation: drift 7s ease-in-out infinite alternate;
 }
@@ -81,7 +82,7 @@
   flex-shrink: 0;
   padding: 8px 24px calc(30px + env(safe-area-inset-bottom));
   transition: padding-bottom .35s cubic-bezier(.22, 1, .36, 1);
-  background: var(--white);
+  background: var(--white) url("../assets/images/cloud-sheet.webp") 0 0 / 440px repeat;
   color: var(--night);
   animation: sheet-up .8s .15s cubic-bezier(.22, 1, .36, 1) both;
 }
@@ -94,7 +95,7 @@
   bottom: calc(100% - 1px);
   height: 32px;
   border-radius: 32px 32px 0 0; /* rounded corners, cuts only in the middle */
-  background: var(--white);
+  background: var(--white) url("../assets/images/cloud-sheet.webp") 0 100% / 440px repeat;
   -webkit-mask:
     linear-gradient(#000 0 0) left / calc(100% / 7 + 1px) 100% no-repeat,
     linear-gradient(#000 0 0) right / calc(100% / 7 + 1px) 100% no-repeat,
