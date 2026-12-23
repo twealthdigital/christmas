@@ -20,11 +20,32 @@
   position: relative;
   z-index: 2;
   margin-bottom: auto; /* stays at the top, above Santa */
-  padding: 56px 24px 0;
+  padding: 31dvh 24px 0; /* sits below the snow cloud */
+  transition: padding-top .45s cubic-bezier(.22, 1, .36, 1);
   animation: pop .6s .3s cubic-bezier(.3, 1.6, .5, 1) both;
 }
 .intro h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.15; font-weight: 900; }
 .intro p { max-width: 28ch; margin: 10px auto 0; font-size: 1rem; line-height: 1.45; text-wrap: balance; color: #ffdfe3; }
+
+.cloud {
+  position: absolute;
+  top: 0;
+  left: -25%;
+  z-index: 2;
+  width: 150%;
+  max-width: none;
+  height: 25dvh;
+  object-fit: cover;
+  object-position: bottom;
+  pointer-events: none;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+  animation: drift 7s ease-in-out infinite alternate;
+}
+@keyframes drift { from { translate: -3% 0; } to { translate: 3% 0; } }
+
+/* keyboard open: cloud tucks away and the text moves up */
+.home.typing .cloud { transform: translateY(-76%); }
+.home.typing .intro { padding-top: 64px; }
 
 .santa {
   position: relative;
@@ -136,6 +157,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
-  .santa, .sheet, .result, .ask input.shake { animation: none; }
-  .enter, .sheet { transition: none; }
+  .santa, .sheet, .result, .cloud, .ask input.shake { animation: none; }
+  .enter, .sheet, .cloud, .intro { transition: none; }
 }

@@ -4,7 +4,8 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
 }
 
 App.lights(document.getElementById("lights"));
-startSnow(document.getElementById("snow"), 130);
+const snow = startSnow(document.getElementById("snow"), 320, { speed: 1.9, size: 1.15 });
+const home = document.querySelector(".home");
 
 const form = document.getElementById("ask");
 const input = document.getElementById("kid");
@@ -22,8 +23,14 @@ function openSheet() {
   else if (keyboard < 120) keyboard = Math.round(window.innerHeight * 0.29);
   sheet.style.setProperty("--kb", keyboard + "px");
   sheet.classList.add("typing");
+  home.classList.add("typing");
+  snow?.setAmount(0.25); // only a little snow while typing
 }
-const closeSheet = () => sheet.classList.remove("typing");
+function closeSheet() {
+  sheet.classList.remove("typing");
+  home.classList.remove("typing");
+  snow?.setAmount(1);
+}
 
 // open on click, not focus: moving the input mid tap stops the keyboard from showing
 input.addEventListener("click", openSheet);

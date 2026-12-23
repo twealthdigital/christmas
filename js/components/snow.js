@@ -1,7 +1,8 @@
-window.startSnow = function (canvas, count = 55) {
+window.startSnow = function (canvas, count = 55, { speed = 1, size = 1 } = {}) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ctx = canvas.getContext("2d");
   let w, h, flakes;
+  let amount = 1; // share of the flakes that are drawn
 
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -13,7 +14,7 @@ window.startSnow = function (canvas, count = 55) {
     flakes = Array.from({ length: count }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
-      r: Math.random() * 2.2 + 0.6,
+      r: (Math.random() * 2.2 + 0.6) * size,
       v: Math.random() * 30 + 18,
       p: Math.random() * 6.28
     }));
@@ -25,8 +26,10 @@ window.startSnow = function (canvas, count = 55) {
     last = now;
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = "rgba(255,255,255,.85)";
-    for (const f of flakes) {
-      f.y += f.v * dt;
+    const visible = Math.round(flakes.length * amount);
+    for (let i = 0; i < visible; i++) {
+      const f = flakes[i];
+      f.y += f.v * (0.6 + f.r / 3) * speed * dt; // bigger flakes fall faster
       f.x += Math.sin(now / 900 + f.p) * 0.3;
       if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
       ctx.beginPath();
@@ -39,4 +42,6 @@ window.startSnow = function (canvas, count = 55) {
   addEventListener("resize", resize);
   resize();
   requestAnimationFrame(frame);
+
+  return { setAmount(value) { amount = value; } };
 };
