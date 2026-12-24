@@ -18,7 +18,7 @@
 
 .garland {
   position: absolute;
-  top: 0;
+  top: 1dvh;
   left: 0;
   z-index: 1; /* behind Santa (2), so the strand passes behind his head */
   width: 100%;
