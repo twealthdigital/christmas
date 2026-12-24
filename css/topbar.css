@@ -28,3 +28,10 @@
   .village .panel { padding-top: 4px; }
   .village .panel p { font-size: 1.3rem; line-height: 1.2; }
 }
+/* the light strand from the name check, hung across the top (taps pass through it) */
+.hang { position: absolute; top: 0; left: 0; width: 100%; z-index: 7; pointer-events: none; animation: hang-glow 1.4s ease-in-out infinite alternate; }
+@keyframes hang-glow {
+  from { filter: drop-shadow(0 6px 6px rgba(30,0,6,.55)) brightness(1); }
+  to { filter: drop-shadow(0 6px 6px rgba(30,0,6,.55)) brightness(1.18) saturate(1.15); }
+}
+@media (prefers-reduced-motion: reduce) { .hang { animation: none; } }
