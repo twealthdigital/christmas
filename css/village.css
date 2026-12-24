@@ -1,16 +1,16 @@
 /* positions are percentages of the wireframe (508 x 745) */
 .village .snow { z-index: 6; }
-.banner, .card, .panel { position: absolute; overflow: hidden; }
-.banner, .card { display: block; }
-/* one banner: Santa stays on the left, the details slide out from beside him */
-.banner { left: 1.6%; top: 1.8%; width: 96.8%; height: 35.6%; border-radius: 18px; border: 2px solid rgba(255,255,255,.55); box-shadow: 0 10px 22px rgba(30,0,6,.4); background: radial-gradient(circle at 24% 35%, #ffd45e, #c8102e 55%); text-align: left; }
-.banner img { position: absolute; left: 0; bottom: 0; z-index: 2; width: 50%; height: 100%; object-fit: cover; object-position: center top; padding-top: 10px; }
-.details { position: absolute; top: 12%; bottom: 12%; left: 50%; right: 3%; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 10px 12px; border-radius: 14px; background: #fff5f6; color: var(--night); animation: slide-out .8s .9s cubic-bezier(.22,1,.36,1) both; }
-.details b { font-size: 1.25rem; line-height: 1.1; color: var(--red); overflow-wrap: anywhere; }
-.details span { font-size: .95rem; font-weight: 800; line-height: 1.25; }
-.details small { font-size: .8rem; font-weight: 700; }
+.card, .panel { position: absolute; overflow: hidden; }
+.card { display: block; }
+/* Santa stands free; a short banner comes out from behind his back */
+.banner { position: absolute; left: 0; top: 7%; width: 100%; height: 29%; text-align: left; }
+.banner img { position: absolute; left: 0; bottom: 0; z-index: 2; width: 48%; height: 100%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 8px 12px rgba(30,0,6,.45)); }
+.details { position: absolute; left: 30%; right: 3%; bottom: 0; min-height: 58%; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 8px 8px 19%; border-radius: 16px; background: #fff5f6; color: var(--night); box-shadow: 0 10px 22px rgba(30,0,6,.4); animation: slide-out .9s .9s cubic-bezier(.22,1,.36,1) both; }
+.details b { font-size: 1.1rem; line-height: 1.1; color: var(--red); overflow-wrap: anywhere; }
+.details span { font-size: .85rem; font-weight: 800; line-height: 1.25; }
+.details small { font-size: .72rem; font-weight: 700; }
 /* starts tucked behind Santa; clip-path keeps it from showing on his left */
-@keyframes slide-out { from { transform: translateX(-100%); clip-path: inset(0 0 0 100%); } to { transform: none; clip-path: inset(0); } }
+@keyframes slide-out { from { transform: translateX(-70%); clip-path: inset(-30px -30px -30px 70%); } to { transform: none; clip-path: inset(-30px); } }
 @media (prefers-reduced-motion: reduce) { .details { animation: none; } }
 
 .carousel { position: absolute; left: 0; right: 0; top: 43%; height: 34%; touch-action: pan-y; }
@@ -38,8 +38,8 @@
 .card.s0 img, .card.s4 img { opacity: 0; }
 /* short phones: tighter text so long names fit */
 @media (max-height: 640px) {
-  .details { top: 16%; bottom: 4%; gap: 2px; padding: 4px 8px; }
-  .details b { font-size: .95rem; }
-  .details span { font-size: .8rem; }
-  .details small { font-size: .7rem; }
+  .details { min-height: 66%; gap: 0; padding-block: 3px; }
+  .details b { font-size: .85rem; }
+  .details span { font-size: .72rem; }
+  .details small { display: none; }
 }
