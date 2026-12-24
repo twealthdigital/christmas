@@ -18,19 +18,12 @@
 
   const showSheet = () => app.classList.add("sheet-in");
 
-  function bounce() {
-    card.classList.remove("bounce");
-    void card.offsetWidth; // restart the animation
-    card.classList.add("bounce");
-  }
-
   let finished = false;
   function finish() {
     if (finished) return;
     finished = true;
     card.classList.add("still");
     showSheet();
-    bounce();
   }
 
   video.addEventListener("timeupdate", () => {
@@ -45,8 +38,6 @@
   // safety net when the video stalls on a slow connection
   let watchdog = setTimeout(finish, 6000);
   video.addEventListener("ended", () => clearTimeout(watchdog));
-
-  card.addEventListener("click", () => { if (finished) bounce(); });
 
   const slider = createGiftSlider(document.getElementById("gift"), {
     label: text.button,

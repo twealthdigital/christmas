@@ -25,7 +25,6 @@
 }
 .card img { opacity: 0; transition: opacity .25s; }
 .card.still img { opacity: 1; }
-.card.bounce { animation: jelly .85s linear both; }
 
 /* grows in, stretches wide, then settles back to normal */
 @keyframes jelly-in {
@@ -35,14 +34,6 @@
   74%  { transform: scale(1.04, .97); }
   88%  { transform: scale(.99, 1.01); }
   100% { opacity: 1; transform: scale(1); }
-}
-@keyframes jelly {
-  0%   { transform: scale(1); }
-  25%  { transform: scale(1.11, .93); }
-  45%  { transform: scale(.95, 1.04); }
-  65%  { transform: scale(1.04, .98); }
-  82%  { transform: scale(.99, 1.01); }
-  100% { transform: scale(1); }
 }
 
 /* ---------- bottom sheet ---------- */
@@ -93,6 +84,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card, .card.bounce, .lights i { animation: none; }
+  .card, .lights i { animation: none; }
   .sheet, .sheet > *, .wipe.open { transition: none !important; }
 }
