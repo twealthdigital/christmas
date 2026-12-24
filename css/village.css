@@ -1,0 +1,38 @@
+/* positions are percentages of the wireframe (508 x 745) */
+.village .snow { z-index: 6; }
+.tile, .card, .panel { position: absolute; overflow: hidden; }
+.tile, .card { display: block; }
+.tile { border-radius: 18px; border: 2px solid rgba(255,255,255,.55); box-shadow: 0 10px 22px rgba(30,0,6,.4); }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 8px 8px 24px; }
+.tile span { position: absolute; inset: auto 0 0; padding: 18px 6px 7px; font-size: .8rem; font-weight: 700; background: linear-gradient(transparent, rgba(30,0,6,.85)); }
+.tile b { display: block; font-size: .9rem; overflow-wrap: anywhere; }
+.big { left: 1.6%; top: 1.8%; width: 59%; height: 35.6%; }
+.big { background: radial-gradient(circle at 50% 35%, #ffd45e, #c8102e 70%); }
+.big img { object-fit: cover; object-position: center top; padding: 12px 0 0; }
+.big b { font-size: 1.3rem; }
+.tree { left: 65.3%; top: 4.7%; width: 33.5%; height: 17.4%; background: linear-gradient(160deg,#1f9d55,#0b4a26); }
+.deer { left: 63.4%; top: 24.6%; width: 31.1%; height: 12%; background: linear-gradient(160deg,#3b6fd4,#132a5e); }
+
+.carousel { position: absolute; left: 0; right: 0; top: 43%; height: 34%; touch-action: pan-y; }
+.card { transition: all .5s cubic-bezier(.22,1,.36,1); background: var(--bg); }
+.card img { position: absolute; left: 10%; top: 18%; width: 80%; height: 60%; object-fit: contain; }
+.card span { position: absolute; inset: auto 0 14%; font-weight: 900; font-size: .95rem; opacity: 0; }
+/* slots: far left, left, centre, right, far right */
+.s0, .s1, .s2, .s3, .s4 { top: 0; }
+.s0 { left: 3.3%; width: 5.3%; height: 37%; border-radius: 6px; }
+.s1 { left: 14.6%; width: 16.7%; height: 85%; clip-path: polygon(0 0,100% 12%,100% 100%,0 74%); }
+.s2 { left: 34%; width: 37%; height: 100%; margin-top: 3%; border-radius: 18px; }
+.s3 { left: 74%; width: 15.4%; height: 70%; clip-path: polygon(0 17%,100% 0,100% 70%,0 100%); }
+.s4 { left: 92.5%; width: 3.6%; height: 24%; border-radius: 5px; }
+.carousel .s2 { height: 87%; margin-top: 0; top: 10%; }
+.card.s2 span { opacity: 1; }
+
+.panel { left: 4.5%; width: 89.6%; top: 83%; bottom: -16px; padding: 12px 14px; text-align: center; color: var(--night); background: #fff5f6; border-radius: 22px 22px 0 0; }
+.panel h2 { font-size: 1rem; color: var(--red); }
+.panel p { font-size: 1.7rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+.panel div { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: .8rem; font-weight: 700; }
+.panel div img { width: 28px; height: 28px; }
+.village .toast { max-width: 92%; white-space: normal; width: max-content; text-align: center; top: 40%; }
+.village .toast:not(.show) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.card.s0 img, .card.s4 img { opacity: 0; }

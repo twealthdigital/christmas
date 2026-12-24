@@ -160,3 +160,13 @@
   .santa, .sheet, .result, .garland, .ask input.shake { animation: none; }
   .enter, .sheet, .garland, .santa { transition: none; }
 }
+
+/* name check */
+.ask input.bad, .ask input.bad:focus { border-color: #e00020; background: #ffd9de; color: #a00018; }
+.ask input.good, .ask input.good:focus { border-color: var(--green); background: #dcf7e5; color: #0d5c2a; }
+.ask input.bad.shake { animation: shake .25s linear 3; }
+.result[hidden] { display: none; }
+.nogift { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; margin-top: 10px; }
+.sheet .nogift p { margin: 0; }
+.nogift button { color: var(--red); font-weight: 900; text-decoration: underline; min-height: 44px; }
+.sheet .naughty p { --ink: #7a0618; }

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7a0618">
+  <title>Christmass</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/village.css">
+  <script>try { if (!sessionStorage.getItem("kid")) location.replace("home.html"); } catch {}</script>
+</head>
+<body>
+  <main class="app village">
+    <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+    <button class="tile big" data-say="Santa is packing your gift right now 🎅">
+      <img src="assets/images/santa.webp" alt="">
+      <span><b id="hello">Welcome!</b>Your gift from Santa</span>
+    </button>
+    <button class="tile tree" data-say="The tree lights are on 🎄">
+      <img src="assets/images/village/christmas_tree.webp" alt="">
+      <span><b>Our tree</b></span>
+    </button>
+    <button class="tile deer" data-say="Rudolph says hello 🦌">
+      <img src="assets/images/village/deer.webp" alt="">
+      <span><b>Reindeer</b></span>
+    </button>
+
+    <section class="carousel" id="carousel" aria-label="Pick your wish. Swipe or tap a side card."></section>
+
+    <section class="panel">
+      <h2>Santa arrives in</h2>
+      <p id="count" role="timer"></p>
+      <div>
+        <img src="assets/images/village/cookie.webp" alt="">
+        <img src="assets/images/village/glass_of_milk.webp" alt="">
+        <span>Leave him cookies and milk</span>
+      </div>
+    </section>
+
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="js/components/snow.js"></script>
+  <script src="js/village.js"></script>
+</body>
+</html>

@@ -6,6 +6,8 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
 const snow = startSnow(document.getElementById("snow"), 320, { speed: 1.9, size: 1.15 });
 const home = document.querySelector(".home");
 
+try { sessionStorage.removeItem("kid"); } catch {}
+
 const form = document.getElementById("ask");
 const input = document.getElementById("kid");
 const button = document.getElementById("enter");
@@ -60,6 +62,23 @@ form.addEventListener("submit", (e) => {
   input.blur();
   input.readOnly = true;
   button.disabled = true;
+
+  const naughty = name.toLowerCase().split(/\s+/).includes("james");
+  input.classList.remove("shake", "bad", "good");
+  void input.offsetWidth;
+
+  if (naughty) {
+    input.classList.add("shake", "bad");
+    navigator.vibrate?.([90, 50, 90, 50, 90]);
+    setTimeout(() => {
+      form.hidden = true;
+      closeSheet();
+      document.getElementById("naughty").hidden = false;
+    }, 1100);
+    return;
+  }
+
+  input.classList.add("good");
   button.classList.add("checking"); // shrinks into a spinner
 
   setTimeout(() => {
@@ -67,5 +86,16 @@ form.addEventListener("submit", (e) => {
     closeSheet();
     document.getElementById("greeting").textContent = `Good news, ${name}!`;
     document.getElementById("result").hidden = false;
-  }, 1800);
+    try { sessionStorage.setItem("kid", name); } catch {}
+    setTimeout(() => location.assign("village.html"), 1800);
+  }, 1500);
+});
+
+document.getElementById("again").addEventListener("click", () => {
+  document.getElementById("naughty").hidden = true;
+  form.hidden = false;
+  form.reset();
+  input.classList.remove("shake", "bad");
+  input.readOnly = false;
+  button.disabled = false;
 });
