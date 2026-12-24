@@ -18,10 +18,10 @@
 
 .garland {
   position: absolute;
-  top: env(safe-area-inset-top);
-  left: -4%;
-  z-index: 5;
-  width: 108%;
+  top: 1dvh;
+  left: 0;
+  z-index: 1; /* behind Santa (2), so the strand passes behind his head */
+  width: 100%;
   max-width: none;
   pointer-events: none;
   transition: transform .45s cubic-bezier(.22, 1, .36, 1);
@@ -32,8 +32,8 @@
   to { filter: drop-shadow(0 6px 6px rgba(30, 0, 6, .55)) brightness(1.18) saturate(1.15); }
 }
 
-/* keyboard open: lights lift a little and Santa moves up */
-.home.typing .garland { transform: translateY(-45%); }
+/* keyboard open: lights lift and Santa moves up */
+.home.typing .garland { transform: translateY(-30%); }
 .santa {
   position: relative;
   z-index: 2;
@@ -42,7 +42,7 @@
   width: 100%;
   object-fit: cover;
   object-position: top; /* face stays, the sheet crops his body */
-  margin: 13dvh 0 -26px; /* hat sits just under the lights */
+  margin: 13dvh 0 -26px; /* the lights drape behind his hat */
   transition: margin-top .45s cubic-bezier(.22, 1, .36, 1);
   filter: drop-shadow(0 14px 24px rgba(40, 0, 8, .45));
   animation: peek .9s .35s cubic-bezier(.3, 1.4, .5, 1) both;
