@@ -130,3 +130,6 @@
 .search-tree img:nth-child(1) { left: 26%; height: 70%; }
 .search-tree img:nth-child(2) { left: 76%; height: 50%; }
 .search-tree img:nth-child(3) { left: 52%; height: 100%; }
+
+/* clay bells resting on the banner's bottom-right corner */
+.bells { position: absolute; z-index: 5; right: 0; top: calc(28px + 18% - 58px); width: 84px; pointer-events: none; rotate: -6deg; filter: drop-shadow(0 4px 0 rgba(120, 20, 30, .35)) drop-shadow(0 9px 7px rgba(30, 0, 6, .5)); }
