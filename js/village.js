@@ -37,3 +37,6 @@ const toys = [0, 1].map((copy) => {
   track.append(group);
   return [...group.children];
 }).flat();
+
+// the entrance plays once; later changes appear without its delays
+setTimeout(() => document.querySelector(".village").classList.remove("intro"), 5500);

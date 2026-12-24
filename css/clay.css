@@ -166,3 +166,45 @@
 .banner .orn { position: absolute; top: 0; z-index: 1; width: 30px; translate: -50% 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .banner .orn::before { content: ""; flex: 1; width: 1.5px; background: #c8992f; }
 .banner .orn img { position: static; width: 30px; height: auto; padding: 0; margin-top: -1px; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 4px 3px rgba(90, 50, 0, .4)); }
+
+/* entrance, in order: stars, lettering, cap, bells, tree, icons and numbers */
+@media (prefers-reduced-motion: no-preference) {
+  .intro .banner .orn { animation: star-drop .9s .2s ease-in backwards; }
+  .intro .banner .orn:nth-of-type(2) { animation-delay: .35s; }
+  .intro .banner .orn:nth-of-type(3) { animation-delay: .5s; }
+  .intro .banner .orn:nth-of-type(4) { animation-delay: .65s; }
+  .intro .banner .merry { animation: zoom-in .7s 1.3s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+  .intro .cap { animation: cap-clamp 1s 1.8s ease-out backwards; }
+  .intro .bells { transform-origin: 50% 8%; animation: ring 1.2s 2.7s ease-in-out; }
+  .intro .search-tree { animation: rise 1s 3s cubic-bezier(.3, .8, .4, 1) backwards; }
+  .intro .search-tree img { transform-origin: 50% 100%; animation: wave 1.4s 4s ease-in-out; }
+  .intro .round .clay-icon { transform-origin: 50% 100%; animation: bend .8s 3.6s ease-in-out; }
+  .intro .round em { animation: pop-out .6s 3.95s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+}
+@keyframes star-drop {
+  0% { transform: translateY(-105%); }
+  70% { transform: translateY(5%); }
+  85% { transform: translateY(-3%); }
+  100% { transform: none; }
+}
+@keyframes zoom-in { from { scale: 0; opacity: 0; } }
+@keyframes cap-clamp {
+  0% { translate: 30px -240px; rotate: 25deg; opacity: 0; }
+  15% { opacity: 1; }
+  55% { translate: 0 4px; rotate: -18deg; }
+  72% { translate: 0 -18px; rotate: -6deg; }
+  86% { translate: 0 2px; rotate: -14deg; }
+  94% { translate: 0 -4px; rotate: -11deg; }
+}
+@keyframes ring {
+  10%, 30%, 50% { rotate: 16deg; }
+  20%, 40% { rotate: -24deg; }
+  60% { rotate: -18deg; }
+  70% { rotate: 4deg; }
+  80% { rotate: -12deg; }
+  90% { rotate: -3deg; }
+}
+@keyframes rise { from { translate: 0 100%; clip-path: inset(0 -20% 100%); } to { translate: 0 0; clip-path: inset(0 -20% 0); } }
+@keyframes wave { 20%, 60% { rotate: 9deg; } 40%, 80% { rotate: -9deg; } }
+@keyframes bend { 35% { rotate: -22deg; scale: 1.1 .85; } 65% { rotate: 10deg; scale: .92 1.1; } }
+@keyframes pop-out { from { translate: -16px 18px; scale: 0; opacity: 0; } }
