@@ -16,25 +16,24 @@
 @keyframes clear-red { to { opacity: 0; } }
 .home .snow { z-index: 1; }
 
-.cloud {
+.garland {
   position: absolute;
-  top: 0;
-  left: -6%;
-  z-index: 2;
-  width: 112%;
+  top: env(safe-area-inset-top);
+  left: -4%;
+  z-index: 5;
+  width: 108%;
   max-width: none;
-  height: 25dvh;
-  object-fit: cover;
-  object-position: bottom;
   pointer-events: none;
-  filter: drop-shadow(0 8px 12px rgba(60, 0, 12, .35));
   transition: transform .45s cubic-bezier(.22, 1, .36, 1);
-  animation: drift 7s ease-in-out infinite alternate;
+  animation: glow 1.4s ease-in-out infinite alternate;
 }
-@keyframes drift { from { translate: -3% 0; } to { translate: 3% 0; } }
+@keyframes glow {
+  from { filter: drop-shadow(0 6px 6px rgba(30, 0, 6, .55)) brightness(1); }
+  to { filter: drop-shadow(0 6px 6px rgba(30, 0, 6, .55)) brightness(1.18) saturate(1.15); }
+}
 
-/* keyboard open: cloud tucks away and Santa moves up */
-.home.typing .cloud { transform: translateY(-76%); }
+/* keyboard open: lights lift a little and Santa moves up */
+.home.typing .garland { transform: translateY(-45%); }
 .santa {
   position: relative;
   z-index: 2;
@@ -43,7 +42,7 @@
   width: 100%;
   object-fit: cover;
   object-position: top; /* face stays, the sheet crops his body */
-  margin: 17dvh 0 -26px; /* hat sits just under the fur trim */
+  margin: 13dvh 0 -26px; /* hat sits just under the lights */
   transition: margin-top .45s cubic-bezier(.22, 1, .36, 1);
   filter: drop-shadow(0 14px 24px rgba(40, 0, 8, .45));
   animation: peek .9s .35s cubic-bezier(.3, 1.4, .5, 1) both;
@@ -142,7 +141,7 @@
 .sheet.typing { padding-bottom: calc(var(--kb, 30dvh) + 16px); }
 .sheet.typing h1 { font-size: min(8vw, 2rem); }
 
-.home.typing .santa { margin-top: 48px; }
+.home.typing .santa { margin-top: 68px; }
 
 /* short phones: smaller Santa so his face is never cut */
 @media (max-height: 700px) {
@@ -158,6 +157,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .home::before { display: none; }
-  .santa, .sheet, .result, .cloud, .ask input.shake { animation: none; }
-  .enter, .sheet, .cloud, .santa { transition: none; }
+  .santa, .sheet, .result, .garland, .ask input.shake { animation: none; }
+  .enter, .sheet, .garland, .santa { transition: none; }
 }

@@ -3,7 +3,6 @@ if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
   location.replace("onboarding.html");
 }
 
-App.lights(document.getElementById("lights"));
 const snow = startSnow(document.getElementById("snow"), 320, { speed: 1.9, size: 1.15 });
 const home = document.querySelector(".home");
 
