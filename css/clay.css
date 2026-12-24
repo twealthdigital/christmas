@@ -122,5 +122,6 @@
 #notes { left: 8px; right: auto; }
 .topbar .round em { top: -2px; right: -8px; }
 
-/* little tree tucked inside the right end of the search bar */
-.search-tree { flex: none; height: 34px; width: auto; margin-right: 4px; pointer-events: none; }
+/* tiny tree standing on the bottom edge of the search bar */
+.village .search { position: relative; }
+.search-tree { position: absolute; right: 26px; bottom: 0; height: 9px; width: auto; pointer-events: none; }
