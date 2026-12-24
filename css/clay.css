@@ -114,3 +114,9 @@
 .banner { top: 28px; }
 .cap { top: -4px; }
 .carousel { top: 30%; height: 46%; }
+
+/* bell left, search in the middle, sack right: small matching icons */
+.village .topbar .round { width: 40px; height: 44px; }
+.topbar .round .clay-icon { width: 34px; height: 34px; filter: drop-shadow(0 3px 0 #a99aa6) drop-shadow(0 5px 4px rgba(20, 0, 4, .55)); }
+.topbar .round em { top: 0; }
+#notes { left: 8px; right: auto; }
