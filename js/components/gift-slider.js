@@ -28,7 +28,7 @@ window.createGiftSlider = function (root, { label, onComplete }) {
   const knob = root.querySelector(".knob");
   let progress = 0, startX = 0, startProgress = 0, dragging = false, done = false;
 
-  const travel = () => track.clientWidth - knob.offsetWidth - 10; // 10 = gaps and border
+  const travel = () => track.clientWidth - knob.offsetWidth - 10; // 10 = 5px gap each side
 
   function set(value) {
     progress = Math.min(1, Math.max(0, value));

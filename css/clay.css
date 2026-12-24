@@ -1,0 +1,60 @@
+/* claymorphism layer: loaded last so it restyles every surface */
+:root {
+  --cream: #fff1f3;
+  /* puffy: soft drop shadow, lit top-left, shaded bottom-right */
+  --clay: 0 10px 18px rgba(50, 0, 10, .35), inset 4px 4px 9px rgba(255, 255, 255, .85), inset -5px -6px 11px rgba(170, 30, 60, .28);
+  --clay-color: 0 10px 18px rgba(50, 0, 10, .38), inset 4px 5px 9px rgba(255, 255, 255, .38), inset -5px -7px 12px rgba(0, 0, 0, .28);
+  /* dented: for fields and tracks */
+  --dent: inset 5px 5px 10px rgba(150, 20, 50, .24), inset -4px -4px 9px #fff, 0 3px 6px rgba(50, 0, 10, .18);
+}
+
+/* buttons */
+.enter { border-radius: 24px; background: #e51b36; box-shadow: var(--clay-color); }
+.enter.checking { border-radius: 50%; }
+.nogift button { padding: 0 18px; border-radius: 18px; background: var(--cream); box-shadow: var(--clay); text-decoration: none; }
+.enter, .nogift button, .topbar .round, .drop li button, .card, .banner { transition: scale .15s, box-shadow .15s, left .5s, top .5s, width .5s, height .5s; }
+.enter:active, .nogift button:active, .topbar .round:active, .drop li button:active, .card:active, .banner:active { scale: .95; }
+
+/* input field */
+.ask input, .ask input:focus { height: 58px; border: 0; border-radius: 24px; box-shadow: var(--dent); }
+.ask input:focus { outline: 3px solid var(--red); outline-offset: 2px; }
+
+/* slide button */
+.slider { height: 68px; border: 0; border-radius: 30px; background: #ffdce1; box-shadow: var(--dent), 0 10px 18px rgba(50, 0, 10, .3); }
+.slider-fill { top: 5px; bottom: 5px; left: 5px; border-radius: 26px; background: #e51b36; box-shadow: var(--clay-color); }
+.slider-label { color: var(--red-deep); }
+.knob { top: 5px; left: 5px; width: 58px; height: 58px; border-radius: 24px; background: var(--cream); box-shadow: var(--clay); }
+
+/* search bar and top buttons */
+.search { height: 46px; border-radius: 20px; background: var(--cream); box-shadow: var(--dent); }
+.topbar .round { width: 46px; height: 46px; border-radius: 18px; background: var(--cream); box-shadow: var(--clay); }
+.round em { box-shadow: var(--clay-color); }
+
+/* notifications and Santa's sack */
+.drop { padding: 16px; border-radius: 30px; background: var(--cream); box-shadow: var(--clay); }
+.drop li, .drop li:first-child { margin-top: 10px; padding: 6px 14px; border: 0; border-radius: 18px; background: #ffe4e8; box-shadow: var(--clay); }
+.drop li button { min-height: 36px; padding: 0 12px; border-radius: 14px; background: var(--cream); box-shadow: var(--clay); text-decoration: none; }
+.toast { border-radius: 22px; background: var(--cream); box-shadow: var(--clay); }
+
+/* result cards */
+.result { padding: 18px 16px; border-radius: 34px; background: var(--cream); box-shadow: var(--clay); }
+.result svg { border-radius: 50%; box-shadow: var(--clay-color); }
+
+/* onboarding: the bottom sheet becomes a floating clay slab */
+.onboarding .sheet { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); padding: 22px 16px; border-radius: 36px; background: var(--cream); box-shadow: var(--clay); color: var(--night); }
+.onboarding .title { font-size: clamp(1.3rem, 6.2vw, 1.9rem); }
+.onboarding .lead { color: var(--red-deep); margin-bottom: 18px; }
+
+/* village: banner, toy cards, countdown */
+.banner { border: 0; border-radius: 34px; box-shadow: var(--clay-color); }
+.details { border-radius: 24px; background: var(--cream); box-shadow: var(--clay); }
+.card { box-shadow: var(--clay-color); }
+.carousel .s0, .carousel .s4 { border-radius: 14px; }
+.carousel .s1, .carousel .s3 { clip-path: none; border-radius: 26px; height: 72%; top: 17.5%; }
+.carousel .s2 { border-radius: 36px; }
+.panel { border-radius: 36px 36px 0 0; background: var(--cream); box-shadow: var(--clay); }
+
+/* bulbs */
+.lights i { box-shadow: 0 0 10px 2px var(--c), inset 1px 2px 3px rgba(255, 255, 255, .8); }
+
+@media (prefers-reduced-motion: reduce) { .enter, .nogift button, .topbar .round, .drop li button, .card, .banner { transition: none; } }
