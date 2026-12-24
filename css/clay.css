@@ -133,3 +133,10 @@
 
 /* clay bells resting on the banner's bottom-right corner */
 .bells { position: absolute; z-index: 5; right: 0; top: calc(28px + 18% - 58px); width: 84px; pointer-events: none; rotate: -6deg; filter: drop-shadow(0 4px 0 rgba(120, 20, 30, .35)) drop-shadow(0 9px 7px rgba(30, 0, 6, .5)); }
+
+/* big Merry Christmas lettering in place of the banner text */
+.banner { height: 24%; }
+.banner .details { display: none; }
+.banner .merry { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100%; height: 100%; padding: 8px 14px 6px; object-fit: contain; object-position: center; -webkit-mask-image: none; mask-image: none; animation: none; filter: drop-shadow(0 4px 3px rgba(90, 0, 15, .35)); }
+.bells { top: calc(28px + 24% - 56px); }
+.carousel { top: 32%; height: 45%; }
