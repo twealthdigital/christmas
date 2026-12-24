@@ -26,6 +26,14 @@
             <circle cx="24" cy="7" r="4.500"/>
             <path d="M24 6c-9 0-14 7-14 16 0 7-2 9-5 12-3 3-1 7 3 7h32c4 0 6-4 3-7-3-3-5-5-5-12 0-9-5-16-14-16z"/>
           </g>
+          <!-- red bands round the bell and a bow on top -->
+          <clipPath id="bell-shape"><path d="M24 6c-9 0-14 7-14 16 0 7-2 9-5 12-3 3-1 7 3 7h32c4 0 6-4 3-7-3-3-5-5-5-12 0-9-5-16-14-16z"/></clipPath>
+          <g clip-path="url(#bell-shape)" fill="none" stroke="#d3122f">
+            <path d="M4 22q20 7 40 0" stroke-width="4"/>
+            <path d="M2 32q22 8 44 0" stroke-width="4"/>
+          </g>
+          <path d="M24 8C19 0 10 2 13 8c2 3 7 2 11 0zm0 0c5-8 14-6 11 0-2 3-7 2-11 0z" fill="#d3122f"/>
+          <circle cx="24" cy="8" r="3" fill="#a50c24"/>
         </svg>
         <em id="note-count">2</em>
       </button>
@@ -40,6 +48,15 @@
             <path d="M15 14c-3-4-4-8-2-9 3 0 5 3 7 1 2-3 6-3 8 0 2 2 4-1 7-1 2 1 1 5-2 9z"/>
           </g>
           <rect x="13" y="12.500" width="22" height="5" rx="2.500" fill="#b7abba"/>
+          <!-- red stripes round the sack and a ribbon tying the neck -->
+          <clipPath id="sack-shape"><path d="M16 14C8 20 3 29 4 36c1 8 10 10 20 10s19-2 20-10c1-7-4-16-12-22z"/></clipPath>
+          <g clip-path="url(#sack-shape)" fill="none" stroke="#d3122f">
+            <path d="M2 27q22 8 44 0" stroke-width="4.500"/>
+            <path d="M2 37q22 8 44 0" stroke-width="4.500"/>
+          </g>
+          <rect x="13" y="12.500" width="22" height="5" rx="2.500" fill="#d3122f"/>
+          <path d="M24 16l-7 9 5 1zm0 0l7 9-5 1z" fill="#a50c24"/>
+          <circle cx="24" cy="15" r="3.500" fill="#a50c24"/>
         </svg>
         <em id="bag-count" hidden></em>
       </button>
