@@ -35,3 +35,5 @@
   to { filter: drop-shadow(0 6px 6px rgba(30,0,6,.55)) brightness(1.18) saturate(1.15); }
 }
 @media (prefers-reduced-motion: reduce) { .hang { animation: none; } }
+/* short phones: lift the strand so it does not cover the banner text */
+@media (max-height: 640px) { .hang { top: -36px; } }
