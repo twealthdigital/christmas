@@ -1,7 +1,11 @@
 /* search, notifications and Santa's sack */
-.village { --bar: calc(60px + env(safe-area-inset-top)); }
+.village { --safe-top: env(safe-area-inset-top, 0px); --bar: calc(60px + var(--safe-top)); }
+/* some phone previews draw the status bar over the page but report no inset */
+@media (max-width: 500px) and (min-height: 700px) {
+  .village { --safe-top: max(env(safe-area-inset-top, 0px), 54px); }
+}
 .stage { position: absolute; inset: var(--bar) 0 0; }
-.topbar { position: absolute; inset: 0 0 auto; height: var(--bar); z-index: 8; display: flex; align-items: center; gap: 8px; padding: env(safe-area-inset-top) 8px 0; }
+.topbar { position: absolute; inset: 0 0 auto; height: var(--bar); z-index: 8; display: flex; align-items: center; gap: 8px; padding: var(--safe-top) 8px 0; }
 .search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 999px; background: #fff5f6; color: var(--red); }
 .search:focus-within { outline: 3px solid #ffc83d; }
 .search svg { flex: none; width: 20px; height: 20px; }
