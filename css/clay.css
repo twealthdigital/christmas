@@ -100,3 +100,17 @@
 .village .topbar .round, .village .topbar .round:active { background: none; box-shadow: none; border-radius: 14px; }
 .topbar .round .clay-icon { width: 50px; height: 50px; filter: drop-shadow(0 4px 0 rgba(60, 0, 12, .55)) drop-shadow(0 8px 6px rgba(30, 0, 6, .5)); }
 .topbar .round:focus-visible { outline: 3px solid #ffc83d; }
+
+/* flat white search bar */
+.village .search { padding: 0 16px; background: #fff; box-shadow: 0 6px 14px rgba(30, 0, 6, .4); }
+.village .search input { padding: 0; background: none; box-shadow: none; }
+.search > svg { filter: none; }
+
+/* big solid white bell and sack */
+.topbar .round .clay-icon { width: 52px; height: 52px; filter: drop-shadow(0 4px 0 #a99aa6) drop-shadow(0 8px 6px rgba(20, 0, 4, .65)); }
+.round em { z-index: 1; }
+
+/* banner and cap sit close under the search bar */
+.banner { top: 28px; }
+.cap { top: -4px; }
+.carousel { top: 30%; height: 46%; }
