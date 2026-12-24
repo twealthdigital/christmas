@@ -154,3 +154,9 @@
 .searching .track { animation: none; width: 100%; justify-content: center; }
 @keyframes drift { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .shelf { overflow-x: auto; } .track { animation: none; } .group[aria-hidden] { display: none; } }
+
+/* just the toys: no box or cards, only a soft shadow behind each */
+.shelf { left: 0; right: 0; top: calc(28px + 24% + 40px); padding: 10px 0 24px; border-radius: 0; background: none; box-shadow: none; }
+.group { gap: 28px; padding-right: 28px; }
+.toy { width: 72px; height: 72px; background: none; box-shadow: none; border-radius: 16px; }
+.toy img { width: 72px; height: 72px; filter: drop-shadow(0 10px 7px rgba(15, 0, 3, .65)); }

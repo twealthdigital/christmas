@@ -24,14 +24,14 @@ const toys = [0, 1].map((copy) => {
   const group = document.createElement("div");
   group.className = "group";
   if (copy) group.setAttribute("aria-hidden", "true");
-  wishes.forEach(([name, file, color]) => {
+  wishes.forEach(([name, file]) => {
     const toy = document.createElement("button");
     toy.type = "button";
     toy.className = "toy";
     toy.dataset.name = name;
     toy.tabIndex = copy ? -1 : 0;
-    toy.style.setProperty("--bg", color);
-    toy.innerHTML = `<img src="assets/images/village/${file}.webp" alt=""><span>${name}</span>`;
+    toy.setAttribute("aria-label", name);
+    toy.innerHTML = `<img src="assets/images/village/${file}.webp" alt="">`;
     group.append(toy);
   });
   track.append(group);
