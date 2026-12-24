@@ -54,35 +54,34 @@
   position: relative;
   z-index: 3;
   flex-shrink: 0;
-  padding: 8px 24px calc(30px + env(safe-area-inset-bottom));
+  padding: 44px 24px calc(30px + env(safe-area-inset-bottom));
   transition: padding-bottom .35s cubic-bezier(.22, 1, .36, 1);
-  background: var(--white) url("../assets/images/cloud-sheet.webp") 0 0 / 440px repeat;
+  /* no sheet: the fur itself is the background, its fuzzy edge on top */
+  background: url("../assets/images/fur-floor.webp") center top / max(130%, 520px) auto no-repeat;
   color: var(--night);
   animation: sheet-up .8s .15s cubic-bezier(.22, 1, .36, 1) both;
 }
-/* calendar style cut edge along the top */
-.sheet::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(100% - 1px);
-  height: 32px;
-  border-radius: 32px 32px 0 0; /* rounded corners, cuts only in the middle */
-  background: var(--white) url("../assets/images/cloud-sheet.webp") 0 100% / 440px repeat;
-  -webkit-mask:
-    linear-gradient(#000 0 0) left / calc(100% / 7 + 1px) 100% no-repeat,
-    linear-gradient(#000 0 0) right / calc(100% / 7 + 1px) 100% no-repeat,
-    radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
-  mask:
-    linear-gradient(#000 0 0) left / calc(100% / 7 + 1px) 100% no-repeat,
-    linear-gradient(#000 0 0) right / calc(100% / 7 + 1px) 100% no-repeat,
-    radial-gradient(circle 20px at 50% 0, #0000 19px, #000 20px) 0 0 / calc(100% / 7) 100%;
-}
 @keyframes sheet-up { from { transform: translateY(100%); } }
 
-.sheet h1, .sheet h2 { font-size: 1.5rem; font-weight: 900; color: var(--red); overflow-wrap: anywhere; }
-.sheet p { max-width: 30ch; margin: 6px auto 18px; font-size: .95rem; line-height: 1.45; text-wrap: balance; }
+/* lettering printed on the fur: the fibres show through the ink */
+.sheet h1, .sheet h2, .sheet p {
+  --ink: var(--red);
+  color: transparent;
+  background: url("../assets/images/fur-ink.webp") center / 190px repeat, var(--ink);
+  background-blend-mode: multiply;
+  -webkit-background-clip: text;
+  background-clip: text;
+  overflow-wrap: anywhere;
+}
+.sheet h1, .sheet h2 {
+  font-family: "Segoe UI Black", "Arial Black", var(--font);
+  font-size: min(9.5vw, 2.5rem);
+  text-wrap: balance;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.sheet p { --ink: #7a0618; max-width: 30ch; margin: 8px auto 18px; font-size: 1rem; font-weight: 800; line-height: 1.45; text-wrap: balance; }
 
 .ask input {
   width: 100%;
@@ -136,12 +135,12 @@
 
 .result { animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 .result svg { width: 68px; height: 68px; margin: 0 auto 10px; }
-.result p { margin-bottom: 4px; font-size: 1.1rem; font-weight: 800; color: var(--green); }
+.sheet .result p { --ink: var(--green); margin-bottom: 4px; font-size: 1.1rem; }
 @keyframes pop { from { opacity: 0; transform: scale(.7); } }
 
 /* while typing the sheet rises just above the keyboard */
 .sheet.typing { padding-bottom: calc(var(--kb, 30dvh) + 16px); }
-.sheet.typing h1 { margin-bottom: 10px; }
+.sheet.typing h1 { font-size: min(8vw, 2rem); }
 
 .home.typing .santa { margin-top: 48px; }
 
