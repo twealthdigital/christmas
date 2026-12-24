@@ -16,21 +16,20 @@
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".topbar, .drop")) show(null); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(null); });
 
-  // search: stop the drift and show only the matching toys
+  // search: show only the matching categories
   function find() {
     const text = $("query").value.trim().toLowerCase();
-    $("shelf").classList.toggle("searching", !!text);
     toys.forEach((toy) => { toy.hidden = !toy.dataset.name.toLowerCase().includes(text); });
     return toys.some((toy) => !toy.hidden);
   }
   $("query").addEventListener("input", find);
   $("search").addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!find()) say("No toy with that name yet");
+    if (!find()) say("No gift with that name yet");
     $("query").blur();
   });
 
-  // sack: holds the toys added from the carousel
+  // sack: holds the gifts picked from the categories
   let sack = [];
   try { sack = JSON.parse(sessionStorage.getItem("sack")) || []; } catch {}
 
@@ -54,13 +53,13 @@
     }));
     if (!sack.length) {
       const empty = document.createElement("li");
-      empty.textContent = "Your sack is empty. Tap a toy to add it.";
+      empty.textContent = "Your sack is empty. Tap a gift to add it.";
       $("bag-list").append(empty);
     }
   }
 
   $("shelf").addEventListener("click", (e) => {
-    const toy = e.target.closest(".toy");
+    const toy = e.target.closest(".toy[data-name]");
     if (!toy) return;
     const name = toy.dataset.name;
     if (!sack.includes(name)) sack.push(name);

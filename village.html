@@ -39,7 +39,7 @@
       </button>
       <form class="search" id="search" role="search" autocomplete="off">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-        <input id="query" type="search" placeholder="Search toys" aria-label="Search toys" enterkeyhint="search">
+        <input id="query" type="search" placeholder="Search gifts" aria-label="Search gifts" enterkeyhint="search">
         <span class="search-tree" aria-hidden="true"><img src="assets/images/tree.webp" alt=""><img src="assets/images/tree.webp" alt=""><img src="assets/images/tree.webp" alt=""></span>
       </form>
       <button class="round" id="sack" type="button" aria-label="Santa's sack (cart)" aria-expanded="false" aria-controls="bag">
@@ -88,8 +88,14 @@
 
     <img class="bells" src="assets/images/bells.webp" alt="">
 
-    <section class="shelf" id="shelf" aria-label="Toys. Tap one to add it to the sack.">
-      <div class="track" id="track"></div>
+    <section class="shelf" id="shelf" aria-labelledby="cats-title">
+      <h2 id="cats-title">Gift categories</h2>
+      <div class="cats" id="cats">
+        <button class="toy more" id="more" type="button" data-say="More gift categories are coming soon 🎁">
+          <span class="art" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span></span>
+          <span>More</span>
+        </button>
+      </div>
     </section>
     </div>
 
