@@ -1,4 +1,4 @@
-/* search, notifications and Santa's sack (uses wishes, cards, centre from village.js) */
+/* search, notifications and Santa's sack (uses toys and say from village.js) */
 (() => {
   const $ = (id) => document.getElementById(id);
   const panels = [[$("bell"), $("notes")], [$("sack"), $("bag")]];
@@ -16,15 +16,12 @@
   document.addEventListener("pointerdown", (e) => { if (!e.target.closest(".topbar, .drop")) show(null); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") show(null); });
 
-  // search: bring the matching toy to the middle of the carousel
+  // search: stop the drift and show only the matching toys
   function find() {
     const text = $("query").value.trim().toLowerCase();
-    if (!text) return true;
-    const i = wishes.findIndex(([name]) => name.toLowerCase().includes(text));
-    if (i < 0) return false;
-    centre = i;
-    place();
-    return true;
+    $("shelf").classList.toggle("searching", !!text);
+    toys.forEach((toy) => { toy.hidden = !toy.dataset.name.toLowerCase().includes(text); });
+    return toys.some((toy) => !toy.hidden);
   }
   $("query").addEventListener("input", find);
   $("search").addEventListener("submit", (e) => {
@@ -57,19 +54,19 @@
     }));
     if (!sack.length) {
       const empty = document.createElement("li");
-      empty.textContent = "Your sack is empty. Tap the middle toy to add it.";
+      empty.textContent = "Your sack is empty. Tap a toy to add it.";
       $("bag-list").append(empty);
     }
   }
 
-  // capture phase: read the centre before village.js moves it
-  $("carousel").addEventListener("click", (e) => {
-    const i = cards.indexOf(e.target.closest("button"));
-    if (swiped || i < 0 || i !== centre) return;
-    const name = wishes[i][0];
+  $("shelf").addEventListener("click", (e) => {
+    const toy = e.target.closest(".toy");
+    if (!toy) return;
+    const name = toy.dataset.name;
     if (!sack.includes(name)) sack.push(name);
+    say(`${name} added to your sack 🎁`);
     render();
-  }, true);
+  });
 
   render();
 })();

@@ -140,3 +140,17 @@
 .banner .merry { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100%; height: 100%; padding: 8px 14px 6px; object-fit: contain; object-position: center; -webkit-mask-image: none; mask-image: none; animation: none; filter: drop-shadow(0 4px 3px rgba(90, 0, 15, .35)); }
 .bells { top: calc(28px + 24% - 56px); }
 .carousel { top: 32%; height: 45%; }
+
+/* rounded white shelf with the toys drifting sideways */
+.shelf { position: absolute; left: 4%; right: 4%; top: calc(28px + 24% + 44px); padding: 16px 0 20px; overflow: hidden; border-radius: 34px; background: #fff; box-shadow: 0 7px 0 #d5ced3, 0 16px 24px rgba(30, 0, 6, .45); }
+.track, .group { display: flex; }
+.track { width: max-content; animation: drift 18s linear infinite; }
+.shelf:hover .track, .shelf:active .track, .shelf:focus-within .track { animation-play-state: paused; }
+.group { gap: 12px; padding-right: 12px; }
+.toy { flex: none; width: 104px; height: 134px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border-radius: 28px; background: var(--bg); color: #fff; font-weight: 900; font-size: .8rem; box-shadow: var(--clay-color); }
+.toy[hidden], .searching .group[aria-hidden] { display: none; }
+.toy img { width: 64px; height: 64px; object-fit: contain; filter: drop-shadow(0 7px 5px rgba(20, 0, 4, .45)); }
+.toy:active { scale: .95; }
+.searching .track { animation: none; width: 100%; justify-content: center; }
+@keyframes drift { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .shelf { overflow-x: auto; } .track { animation: none; } .group[aria-hidden] { display: none; } }
