@@ -1,11 +1,11 @@
 /* claymorphism layer: loaded last so it restyles every surface */
 :root {
   --cream: #fff1f3;
-  /* puffy: soft drop shadow, lit top-left, shaded bottom-right */
-  --clay: 0 10px 18px rgba(50, 0, 10, .35), inset 4px 4px 9px rgba(255, 255, 255, .85), inset -5px -6px 11px rgba(170, 30, 60, .28);
-  --clay-color: 0 10px 18px rgba(50, 0, 10, .38), inset 4px 5px 9px rgba(255, 255, 255, .38), inset -5px -7px 12px rgba(0, 0, 0, .28);
+  /* puffy: thick lower edge, deep drop shadow, lit top-left, shaded bottom-right */
+  --clay: 0 6px 0 #e79aa8, 0 16px 24px rgba(50, 0, 10, .42), inset 6px 6px 12px #fff, inset -8px -10px 16px rgba(170, 30, 60, .34);
+  --clay-color: 0 6px 0 rgba(70, 0, 15, .55), 0 16px 24px rgba(50, 0, 10, .42), inset 7px 8px 13px rgba(255, 255, 255, .48), inset -8px -11px 17px rgba(0, 0, 0, .34);
   /* dented: for fields and tracks */
-  --dent: inset 5px 5px 10px rgba(150, 20, 50, .24), inset -4px -4px 9px #fff, 0 3px 6px rgba(50, 0, 10, .18);
+  --dent: inset 7px 8px 13px rgba(150, 20, 50, .34), inset -6px -6px 12px #fff, 0 4px 9px rgba(50, 0, 10, .2);
 }
 
 /* buttons */
@@ -56,5 +56,8 @@
 
 /* bulbs */
 .lights i { box-shadow: 0 0 10px 2px var(--c), inset 1px 2px 3px rgba(255, 255, 255, .8); }
+
+/* rounded lettering to match the soft shapes */
+.app, .app input, .app button { font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif; }
 
 @media (prefers-reduced-motion: reduce) { .enter, .nogift button, .topbar .round, .drop li button, .card, .banner { transition: none; } }
