@@ -121,3 +121,6 @@
 .topbar .round em { top: 0; }
 #notes { left: 8px; right: auto; }
 .topbar .round em { top: -2px; right: -8px; }
+
+/* little tree tucked inside the right end of the search bar */
+.search-tree { flex: none; height: 34px; width: auto; margin-right: 4px; pointer-events: none; }
