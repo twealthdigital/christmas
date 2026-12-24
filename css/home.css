@@ -170,3 +170,6 @@
 .sheet .nogift p { margin: 0; }
 .nogift button { color: var(--red); font-weight: 900; text-decoration: underline; min-height: 44px; }
 .sheet .naughty p { --ink: #7a0618; }
+
+/* red faux fur behind Santa */
+.home { background: url("../assets/images/fur-red.webp") center / cover; }
