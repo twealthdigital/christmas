@@ -291,7 +291,7 @@
 
 /* Santa beside a giant clay "HO HO HO!" */
 @font-face { font-family: "Titan One"; src: url("../assets/fonts/titan-one.ttf") format("truetype"); font-display: swap; }
-.gifts { padding-bottom: 26px; }
+.gifts { padding-bottom: 70px; } /* 26px gap + 44px of white behind the curve below */
 .hoho { position: relative; z-index: 7; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 28px 8px calc(118px + env(safe-area-inset-bottom, 0px)); background: radial-gradient(circle at 70% 35%, #e2213c, #9b0c24 75%); }
 .hoho img { width: 55%; max-width: 250px; height: auto; margin-right: -2%; filter: drop-shadow(0 12px 10px rgba(30, 0, 6, .55)); }
 .hoho p { display: flex; flex-direction: column; align-items: center; margin: 0; font-family: "Titan One", ui-rounded, system-ui, sans-serif; font-size: clamp(64px, 24vw, 106px); line-height: .9; }
@@ -302,7 +302,7 @@
 @media (prefers-reduced-motion: reduce) { .hoho span { animation: none; } }
 
 /* top corners of the Santa section curve down */
-.hoho { border-radius: 44px 44px 0 0; box-shadow: 0 -8px 16px rgba(60, 0, 12, .18); }
+.hoho { margin-top: -44px; border-radius: 44px 44px 0 0; }
 
 /* profile sheet */
 #profile .wish-lights { margin-bottom: 0; }
