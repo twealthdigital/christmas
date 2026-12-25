@@ -289,3 +289,15 @@
 .wish.typing .wish-lights { height: 62px; object-fit: fill; }
 .wish.typing form { gap: 10px; padding-bottom: var(--kb, 300px); }
 .wish.typing .wish-close { display: none; }
+
+/* Santa beside a giant clay "HO HO HO!" */
+@font-face { font-family: "Titan One"; src: url("../assets/fonts/titan-one.ttf") format("truetype"); font-display: swap; }
+.gifts { padding-bottom: 26px; }
+.hoho { position: relative; z-index: 7; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 28px 8px calc(118px + env(safe-area-inset-bottom, 0px)); background: radial-gradient(circle at 70% 35%, #e2213c, #9b0c24 75%); }
+.hoho img { width: 55%; max-width: 250px; height: auto; margin-right: -2%; filter: drop-shadow(0 12px 10px rgba(30, 0, 6, .55)); }
+.hoho p { display: flex; flex-direction: column; align-items: center; margin: 0; font-family: "Titan One", ui-rounded, system-ui, sans-serif; font-size: clamp(64px, 24vw, 106px); line-height: .9; }
+.hoho span { color: #fff; rotate: -7deg; text-shadow: 0 2px 0 #f6dde1, 0 4px 0 #ecc5cc, 0 6px 0 #dfabb4, 0 8px 0 #c98e99, 0 10px 0 #a96b77, 0 17px 14px rgba(30, 0, 6, .6); animation: jolly 2.4s ease-in-out infinite; }
+.hoho span:nth-child(2) { color: #ffd23f; rotate: 6deg; text-shadow: 0 2px 0 #f7bd24, 0 4px 0 #e6a817, 0 6px 0 #d09310, 0 8px 0 #b57d0a, 0 10px 0 #8f6106, 0 17px 14px rgba(30, 0, 6, .6); animation-delay: .2s; }
+.hoho span:nth-child(3) { rotate: -4deg; animation-delay: .4s; }
+@keyframes jolly { 50% { translate: 0 -6px; scale: 1.05; } }
+@media (prefers-reduced-motion: reduce) { .hoho span { animation: none; } }
