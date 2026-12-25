@@ -42,6 +42,7 @@
   ["pointerdown", "wheel"].forEach((type) => stage.addEventListener(type, () => { busy = false; }, { passive: true }));
 
   tabs.forEach((tab, i) => tab.addEventListener("click", (e) => {
+    const before = Number(row.dataset.at);
     select(i);
     const name = tab.dataset.tab;
     // Gifts scrolls the page to the gift section, Home back to the top
@@ -54,10 +55,11 @@
       const under = parseFloat(getComputedStyle(bar).paddingTop) + 36;
       stage.scrollTo({ top: name === "home" ? 0 : giftsTop() - under, behavior: calm ? "auto" : "smooth" });
     }
-    if (name === "wishlist") {
-      e.stopPropagation();
-      header(false);
-      document.getElementById("sack").click();
+    // Requests opens its own sheet; the pill goes back when it closes
+    if (name === "requests") {
+      const sheet = document.getElementById("requests");
+      sheet.addEventListener("close", () => select(before), { once: true });
+      openRequests();
     }
   }));
 })();

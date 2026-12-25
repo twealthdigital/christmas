@@ -268,3 +268,15 @@
 .wish-send { transition: width .45s cubic-bezier(.3, 1.4, .5, 1), background-color .3s; }
 .wish-send.done { width: 150px; background: #14803c; box-shadow: 0 5px 0 #0b5225, inset 4px 5px 9px rgba(255, 255, 255, .4), inset -5px -7px 11px rgba(0, 0, 0, .22); }
 @media (prefers-reduced-motion: reduce) { .drop:not([hidden]) li, .drop:not([hidden]) li img, .wish-lights { animation: none; } .wish-send { transition: none; } }
+
+/* request sheets: rise from the bottom edge and slide away on close */
+.wish { width: min(430px, 100%); max-width: 100%; max-height: 88dvh; margin: auto auto 0; border-radius: 36px 36px 0 0; overflow-y: auto; translate: 0 100%; transition: translate .45s cubic-bezier(.22, 1, .36, 1), display .45s allow-discrete, overlay .45s allow-discrete; }
+.wish[open] { translate: 0 0; animation: none; }
+@starting-style { .wish[open] { translate: 0 100%; } }
+.wish form, .sheet-body { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 4px 20px calc(20px + env(safe-area-inset-bottom, 0px)); font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+#request-list { width: 100%; max-height: 36dvh; overflow-y: auto; list-style: none; padding: 2px 2px 6px; }
+#request-list li { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 10px 10px 16px; border-radius: 18px; background: #ffeef1; font-weight: 700; overflow-wrap: anywhere; box-shadow: 0 3px 0 #e3a9b3; }
+#request-list li span { flex: 1; min-width: 0; }
+#request-list li.empty { justify-content: center; }
+#request-list button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 12px; background: #d8132f; color: #fff; font-weight: 900; font-size: .75rem; box-shadow: 0 3px 0 #84081c; }
+@media (prefers-reduced-motion: reduce) { .wish { transition: none; } }

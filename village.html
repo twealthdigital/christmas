@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#7a0618">
   <title>Christmass</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -84,6 +84,16 @@
         <textarea id="wish-text" rows="3" maxlength="120" placeholder="I want…" aria-label="Write what you want from Santa" required autofocus></textarea>
         <button class="wish-send" id="wish-send" type="submit" aria-live="polite">Make request</button>
       </form>
+    </dialog>
+
+    <dialog class="wish" id="requests" aria-labelledby="requests-title">
+      <img class="wish-lights" src="assets/images/garland.webp" alt="">
+      <div class="sheet-body">
+        <h2 id="requests-title">Requests</h2>
+        <ul id="request-list"></ul>
+        <button class="wish-send" id="request-new" type="button">Make request</button>
+        <button class="wish-close" type="button" aria-label="Close">×</button>
+      </div>
     </dialog>
 
     <div class="stage">
@@ -197,9 +207,9 @@
         </div>
         <i class="nav-gap" aria-hidden="true"></i>
         <div class="nav-half">
-        <button type="button" data-tab="wishlist" aria-label="Wishlist">
+        <button type="button" data-tab="requests" aria-label="Requests" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1.500h10a1.500 1.500 0 0 1 1.500 1.500v2.500A1.500 1.500 0 0 1 17 7H7a1.500 1.500 0 0 1-1.500-1.500V3A1.500 1.500 0 0 1 7 1.500zM7 8.300h10V14c0 1.700-.7 3-2 4l-4.500 3.500c-2 1.500-4.800 1.200-6.200-.800s-1-4.700 1-6.200L7 13z"/></svg>
-          <span>Wishlist</span>
+          <span>Requests</span>
         </button>
         <button type="button" data-tab="me" aria-label="Me">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M12 13.500c5 0 8.500 3 8.500 6a2.500 2.500 0 0 1-2.500 2.500H6a2.500 2.500 0 0 1-2.500-2.500c0-3 3.500-6 8.500-6z"/></svg>

@@ -142,6 +142,44 @@
     render();
   });
 
+  // requests are kept on this device, apart from the sack
+  let requests = [];
+  try { requests = JSON.parse(localStorage.getItem("requests")) || []; } catch {}
+  const saveRequests = () => { try { localStorage.setItem("requests", JSON.stringify(requests)); } catch {} };
+  function listRequests() {
+    $("request-list").replaceChildren(...requests.map((value) => {
+      const item = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = value;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", `Remove ${value}`);
+      remove.addEventListener("click", () => {
+        requests = requests.filter((r) => r !== value);
+        saveRequests();
+        listRequests();
+      });
+      item.append(label, remove);
+      return item;
+    }));
+    if (!requests.length) {
+      const empty = document.createElement("li");
+      empty.className = "empty";
+      empty.textContent = "No requests yet";
+      $("request-list").append(empty);
+    }
+  }
+  window.openRequests = () => {
+    show(null);
+    listRequests();
+    $("requests").showModal();
+  };
+  $("request-new").addEventListener("click", () => {
+    $("requests").close();
+    document.querySelector(".request").click();
+  });
+
   // request: the big plus lets a child ask Santa for something (kept apart from the sack)
   const wish = $("wish"), text = $("wish-text"), send = $("wish-send");
   function ready() {
@@ -155,12 +193,17 @@
     ready();
     wish.showModal();
   });
-  wish.querySelector(".wish-close").addEventListener("click", () => wish.close());
-  wish.addEventListener("click", (e) => { if (e.target === wish) wish.close(); });
+  document.querySelectorAll(".wish").forEach((sheet) => {
+    sheet.querySelector(".wish-close").addEventListener("click", () => sheet.close());
+    sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); }); // tap outside
+  });
   text.addEventListener("input", ready);
   $("wish-form").addEventListener("submit", (e) => {
     e.preventDefault();
     if (!text.value.trim()) { text.value = ""; $("wish-form").reportValidity(); return; }
+    const value = text.value.trim();
+    if (!requests.includes(value)) requests.push(value);
+    saveRequests();
     send.textContent = "Requested";
     send.classList.add("done");
     send.disabled = true;
