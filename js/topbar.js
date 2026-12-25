@@ -191,12 +191,38 @@
     show(null);
     text.value = "";
     ready();
+    full = viewHeight(); // measured before any keyboard shows
     wish.showModal();
   });
   document.querySelectorAll(".wish").forEach((sheet) => {
     sheet.querySelector(".wish-close").addEventListener("click", () => sheet.close());
     sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); }); // tap outside
   });
+  // an on-screen keyboard may cover the page without resizing it, so lift the sheet
+  let lower, full;
+  const viewHeight = () => window.visualViewport?.height ?? innerHeight;
+  const lift = (space) => {
+    wish.style.setProperty("--kb", `${space}px`);
+    wish.classList.add("typing");
+  };
+  text.addEventListener("focus", () => {
+    clearTimeout(lower);
+    if (!matchMedia("(pointer: coarse)").matches && innerWidth > 600) return; // desktop keyboard
+    lift(300);
+    lower = setTimeout(() => {
+      const covered = full - viewHeight(); // real phones report their keyboard
+      if (covered > 120) lift(full - innerHeight > 120 ? 0 : covered);
+    }, 450);
+  });
+  // wait a moment before dropping, so a tap on the button still lands
+  text.addEventListener("blur", () => {
+    clearTimeout(lower);
+    lower = setTimeout(() => wish.classList.remove("typing"), 250);
+  });
+  text.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("wish-form").requestSubmit(); }
+  });
+  wish.addEventListener("close", () => { clearTimeout(lower); wish.classList.remove("typing"); });
   text.addEventListener("input", ready);
   $("wish-form").addEventListener("submit", (e) => {
     e.preventDefault();

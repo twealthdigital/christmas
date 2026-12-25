@@ -280,3 +280,12 @@
 #request-list li.empty { justify-content: center; }
 #request-list button { flex: none; min-height: 36px; padding: 0 12px; border: 0; border-radius: 12px; background: #d8132f; color: #fff; font-weight: 900; font-size: .75rem; box-shadow: 0 3px 0 #84081c; }
 @media (prefers-reduced-motion: reduce) { .wish { transition: none; } }
+
+/* grab bar, and room for the keyboard while typing */
+.wish .grab { display: block; width: 46px; height: 5px; margin: 10px auto 2px; border-radius: 99px; background: #d5ced3; box-shadow: none; }
+.wish form { transition: padding-bottom .3s ease; }
+.wish-lights { transition: height .3s ease; }
+.wish.typing { max-height: 96dvh; }
+.wish.typing .wish-lights { height: 62px; object-fit: fill; }
+.wish.typing form { gap: 10px; padding-bottom: var(--kb, 300px); }
+.wish.typing .wish-close { display: none; }
