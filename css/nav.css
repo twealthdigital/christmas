@@ -21,3 +21,9 @@
 .toy:active .art img, .toy:focus-visible .art img { scale: 1.18; }
 
 @media (prefers-reduced-motion: reduce) { .nav-pill, .nav button, .nav span, .nav svg, .art img, .more .art { transition: none; } }
+
+/* red clay pill, with a white icon and name on it */
+.nav-pill { background: #e51b36; box-shadow: inset 4px 5px 9px rgba(255, 255, 255, .45), inset -5px -7px 11px rgba(0, 0, 0, .28), 0 4px 8px rgba(120, 0, 30, .35); }
+.nav button[aria-current] svg { fill: #fff; filter: drop-shadow(0 2px 1px rgba(90, 0, 18, .65)); }
+.nav span { color: #fff; }
+.nav button[aria-current]:focus-visible { outline-color: var(--night); }
