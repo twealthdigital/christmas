@@ -180,6 +180,32 @@
     document.querySelector(".request").click();
   });
 
+  // profile: who is here, and what they have picked and asked for
+  window.openProfile = () => {
+    show(null);
+    let name = "";
+    try { name = sessionStorage.getItem("kid") || ""; } catch {}
+    name = name.trim() || "Friend";
+    $("profile-name").textContent = name;
+    $("profile-initial").textContent = [...name][0].toUpperCase();
+    $("profile-sack-count").textContent = sack.length;
+    $("profile-request-count").textContent = requests.length;
+    $("profile").showModal();
+  };
+  $("profile-sack").addEventListener("click", () => {
+    $("profile").close();
+    document.querySelector(".village").classList.remove("bar-hidden");
+    $("sack").click();
+  });
+  $("profile-requests").addEventListener("click", () => {
+    $("profile").close();
+    openRequests();
+  });
+  $("profile-switch").addEventListener("click", () => {
+    try { sessionStorage.removeItem("kid"); } catch {}
+    location.href = "home.html";
+  });
+
   // request: the big plus lets a child ask Santa for something (kept apart from the sack)
   const wish = $("wish"), text = $("wish-text"), send = $("wish-send");
   function ready() {

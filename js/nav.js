@@ -61,5 +61,9 @@
       sheet.addEventListener("close", () => select(before), { once: true });
       openRequests();
     }
+    if (name === "me") {
+      document.getElementById("profile").addEventListener("close", () => select(before), { once: true });
+      openProfile();
+    }
   }));
 })();

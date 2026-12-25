@@ -301,3 +301,20 @@
 .hoho span:nth-child(3) { rotate: -4deg; animation-delay: .4s; }
 @keyframes jolly { 50% { translate: 0 -6px; scale: 1.05; } }
 @media (prefers-reduced-motion: reduce) { .hoho span { animation: none; } }
+
+/* top corners of the Santa section curve down */
+.hoho { border-radius: 44px 44px 0 0; box-shadow: 0 -8px 16px rgba(60, 0, 12, .18); }
+
+/* profile sheet */
+#profile .wish-lights { margin-bottom: 0; }
+.avatar { position: relative; display: grid; place-items: center; width: 92px; height: 92px; margin-top: 12px; border-radius: 50%; background: linear-gradient(160deg, #f4364f, #c10c2a); box-shadow: 0 5px 0 #84081c, 0 10px 16px rgba(30, 0, 6, .3), inset 5px 6px 10px rgba(255, 255, 255, .35), inset -6px -8px 12px rgba(80, 0, 14, .4); }
+.avatar b { color: #fff; font-size: 2.6rem; font-weight: 900; }
+.avatar img { position: absolute; left: -22px; top: -24px; width: 76px; rotate: -16deg; filter: drop-shadow(0 4px 4px rgba(30, 0, 6, .35)); }
+#profile h2 { color: #2b0208; font-size: 1.4rem; overflow-wrap: anywhere; }
+.nice-badge { margin-top: -8px; padding: 4px 14px; border-radius: 99px; background: #e3f4e8; color: #14803c; font-size: .8rem; font-weight: 900; }
+#profile .row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 14px 8px 10px; border: 0; border-radius: 20px; background: #ffeef1; color: #2b0208; font: inherit; font-weight: 800; text-align: left; box-shadow: 0 4px 0 #e3a9b3; }
+#profile .row:active { translate: 0 3px; box-shadow: 0 1px 0 #e3a9b3; }
+.row img { width: 46px; height: 46px; object-fit: contain; }
+.row span { flex: 1; }
+.row b { min-width: 30px; padding: 0 8px; border-radius: 99px; background: #d8132f; color: #fff; line-height: 30px; text-align: center; }
+.switch { min-height: 40px; padding: 0 16px; border: 0; background: none; color: #9b4a57; font: inherit; font-weight: 800; text-decoration: underline; }

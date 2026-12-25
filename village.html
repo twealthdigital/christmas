@@ -98,6 +98,20 @@
       </div>
     </dialog>
 
+    <dialog class="wish" id="profile" aria-labelledby="profile-name">
+      <i class="grab" aria-hidden="true"></i>
+      <img class="wish-lights" src="assets/images/garland.webp" alt="">
+      <div class="sheet-body">
+        <div class="avatar" aria-hidden="true"><b id="profile-initial"></b><img src="assets/images/santa-cap.webp" alt=""></div>
+        <h2 id="profile-name"></h2>
+        <p class="nice-badge">On the nice list</p>
+        <button class="row" id="profile-sack" type="button"><img src="assets/images/gift-sack.webp" alt=""><span>My sack</span><b id="profile-sack-count"></b></button>
+        <button class="row" id="profile-requests" type="button"><img src="assets/images/gifts/santa.webp" alt=""><span>My requests</span><b id="profile-request-count"></b></button>
+        <button class="switch" id="profile-switch" type="button">Change name</button>
+        <button class="wish-close" type="button" aria-label="Close">×</button>
+      </div>
+    </dialog>
+
     <div class="stage">
     <div class="page">
 
@@ -218,7 +232,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1.500h10a1.500 1.500 0 0 1 1.500 1.500v2.500A1.500 1.500 0 0 1 17 7H7a1.500 1.500 0 0 1-1.500-1.500V3A1.500 1.500 0 0 1 7 1.500zM7 8.300h10V14c0 1.700-.7 3-2 4l-4.500 3.500c-2 1.500-4.800 1.200-6.200-.800s-1-4.700 1-6.200L7 13z"/></svg>
           <span>Requests</span>
         </button>
-        <button type="button" data-tab="me" aria-label="Me">
+        <button type="button" data-tab="me" aria-label="Me" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M12 13.500c5 0 8.500 3 8.500 6a2.500 2.500 0 0 1-2.500 2.500H6a2.500 2.500 0 0 1-2.500-2.500c0-3 3.500-6 8.500-6z"/></svg>
           <span>Me</span>
         </button>
