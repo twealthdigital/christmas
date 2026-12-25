@@ -1,0 +1,23 @@
+/* bottom navigation: white, fixed to the bottom edge, one pill slides to the active tab */
+.nav { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; height: calc(62px + env(safe-area-inset-bottom)); padding: 0 10px env(safe-area-inset-bottom); background: #fff; border-radius: 24px 24px 0 0; box-shadow: 0 -6px 18px rgba(30, 0, 6, .4), inset 0 4px 8px #fff; }
+.nav-row { --i: 0; position: relative; display: flex; height: 62px; }
+/* the active tab is 2 units wide and the others 1, so five units in all */
+.nav-pill { position: absolute; top: 9px; bottom: 9px; left: 0; width: 40%; translate: calc(var(--i) * 50%) 0; border-radius: 22px; background: #ffe1e6; box-shadow: inset 4px 5px 8px #fff, inset -5px -6px 10px rgba(175, 20, 60, .2), 0 4px 8px rgba(120, 0, 30, .2); transition: translate .45s cubic-bezier(.45, 0, .2, 1); }
+.nav button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; transition: flex-grow .45s cubic-bezier(.45, 0, .2, 1); }
+.nav button[aria-current] { flex-grow: 2; }
+.nav button:focus-visible { outline: 3px solid var(--red); outline-offset: -5px; border-radius: 22px; }
+.nav svg { flex: none; width: 30px; height: 30px; fill: url(#nav-red); filter: drop-shadow(0 3px 0 #8d0a1e) drop-shadow(0 4px 3px rgba(60, 0, 12, .35)); transition: scale .2s; }
+.nav span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; color: var(--red-deep); font-weight: 900; font-size: .9rem; transition: max-width .45s, margin .45s, opacity .2s; }
+.nav button[aria-current] span { max-width: 5em; margin-left: 8px; opacity: 1; }
+.nav button:active svg { scale: .88; }
+
+/* gifts grow when pointed at, pressed or focused */
+.art img, .more .art { transition: scale .25s cubic-bezier(.3, 1.6, .5, 1); }
+@media (hover: hover) {
+  .toy:hover .art img { scale: 1.18; }
+  .more:hover .art { scale: 1.1; }
+  .nav button:hover svg { scale: 1.15; }
+}
+.toy:active .art img, .toy:focus-visible .art img { scale: 1.18; }
+
+@media (prefers-reduced-motion: reduce) { .nav-pill, .nav button, .nav span, .nav svg, .art img, .more .art { transition: none; } }
