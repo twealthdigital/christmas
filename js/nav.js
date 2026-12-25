@@ -9,7 +9,7 @@
     row.style.setProperty("--i", i);
 
     const name = tab.dataset.tab;
-    if (name === "sack") {
+    if (name === "wishlist") {
       e.stopPropagation();
       document.getElementById("sack").click();
     }
