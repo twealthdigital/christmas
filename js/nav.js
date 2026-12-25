@@ -8,6 +8,21 @@
   let busy = false, timer;
   const settle = () => { clearTimeout(timer); timer = setTimeout(() => { busy = false; }, 150); };
 
+  // header: slides away going down, slides back going up
+  const app = document.querySelector(".village");
+  const bar = document.querySelector(".topbar");
+  const header = (hide) => app.classList.toggle("bar-hidden", hide && !bar.contains(document.activeElement));
+  let last = 0;
+  stage.addEventListener("scroll", () => {
+    const y = Math.max(0, stage.scrollTop);
+    app.classList.toggle("scrolled", y > 8);
+    const moved = y - last;
+    if (y > 8 && Math.abs(moved) < 6) return; // ignore tiny jitters
+    last = y;
+    if (!busy) header(moved > 0 && y > bar.offsetHeight);
+  }, { passive: true });
+  bar.addEventListener("focusin", () => app.classList.remove("bar-hidden"));
+
   function select(i) {
     tabs.forEach((tab, n) => tab.toggleAttribute("aria-current", n === i));
     tabs[i].setAttribute("aria-current", "page");
@@ -34,10 +49,14 @@
       busy = true;
       settle();
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      stage.scrollTo({ top: name === "home" ? 0 : giftsTop(), behavior: calm ? "auto" : "smooth" });
+      header(name === "gifts");
+      // stop just under the phone's status bar
+      const under = parseFloat(getComputedStyle(bar).paddingTop) + 36;
+      stage.scrollTo({ top: name === "home" ? 0 : giftsTop() - under, behavior: calm ? "auto" : "smooth" });
     }
     if (name === "wishlist") {
       e.stopPropagation();
+      header(false);
       document.getElementById("sack").click();
     }
   }));
