@@ -30,6 +30,7 @@
   });
 
   // sack: holds the gifts picked from the categories
+  const PRESENT = "Boxing Day present";
   let sack = [];
   try { sack = JSON.parse(sessionStorage.getItem("sack")) || []; } catch {}
 
@@ -56,6 +57,7 @@
       empty.textContent = "Your sack is empty. Tap a gift to add it.";
       $("bag-list").append(empty);
     }
+    $("grab").textContent = sack.includes(PRESENT) ? "It’s in your sack ✓" : "Grab a present";
   }
 
   $("shelf").addEventListener("click", (e) => {
@@ -63,6 +65,11 @@
     if (!toy) return;
     const name = toy.dataset.name;
     if (!sack.includes(name)) sack.push(name);
+    render();
+  });
+
+  $("grab").addEventListener("click", () => {
+    if (!sack.includes(PRESENT)) sack.push(PRESENT);
     render();
   });
 
