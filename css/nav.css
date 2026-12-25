@@ -1,9 +1,5 @@
-/* bottom navigation: white, fixed to the bottom edge, one pill slides to the active tab */
-.nav { position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; height: calc(62px + env(safe-area-inset-bottom)); padding: 0 10px env(safe-area-inset-bottom); background: #fff; filter: drop-shadow(0 -4px 8px rgba(30, 0, 6, .4)); }
-/* the white sweeps up into both sides of the screen */
-.nav::before, .nav::after { content: ""; position: absolute; bottom: calc(100% - 1px); width: 76px; height: 48px; pointer-events: none; }
-.nav::before { left: 0; background: radial-gradient(76px 48px at 100% 0, transparent 98.5%, #fff 100%); }
-.nav::after { right: 0; background: radial-gradient(76px 48px at 0 0, transparent 98.5%, #fff 100%); }
+/* bottom navigation: a white bar floating above the bottom edge, one pill slides to the active tab */
+.nav { position: absolute; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; height: 62px; padding: 0 8px; background: #fff; border-radius: 31px; box-shadow: 0 6px 0 #d5ced3, 0 14px 22px rgba(30, 0, 6, .5), inset 0 4px 8px #fff; }
 .nav-row { --i: 0; position: relative; display: flex; height: 62px; }
 /* the active tab is 2 units wide and the others 1, so five units in all */
 .nav-pill { position: absolute; top: 9px; bottom: 9px; left: 0; width: 40%; translate: calc(var(--i) * 50%) 0; border-radius: 22px; background: #ffe1e6; box-shadow: inset 4px 5px 8px #fff, inset -5px -6px 10px rgba(175, 20, 60, .2), 0 4px 8px rgba(120, 0, 30, .2); transition: translate .45s cubic-bezier(.45, 0, .2, 1); }
