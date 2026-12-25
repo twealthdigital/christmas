@@ -134,6 +134,7 @@
 
 .result { animation: pop .6s cubic-bezier(.3, 1.6, .5, 1) both; }
 .result svg { width: 68px; height: 68px; margin: 0 auto 10px; }
+.sheet h2 { padding-bottom: .12em; } /* keeps the tails of g and y inked */
 .sheet .result p { --ink: var(--green); margin-bottom: 4px; font-size: 1.1rem; }
 @keyframes pop { from { opacity: 0; transform: scale(.7); } }
 

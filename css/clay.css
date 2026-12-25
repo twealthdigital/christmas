@@ -36,8 +36,7 @@
 .drop li button { min-height: 36px; padding: 0 12px; border-radius: 14px; background: var(--cream); box-shadow: var(--clay); text-decoration: none; }
 .toast { border-radius: 22px; background: var(--cream); box-shadow: var(--clay); }
 
-/* result cards */
-.result { padding: 18px 16px; border-radius: 34px; background: var(--cream); box-shadow: var(--clay); }
+/* result: no card, the lettering sits straight on the fur */
 .result svg { border-radius: 50%; box-shadow: var(--clay-color); }
 
 /* onboarding: the bottom sheet becomes a floating clay slab */
