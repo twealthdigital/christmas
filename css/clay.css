@@ -141,25 +141,25 @@
 .bells { top: calc(28px + 24% - 56px); }
 .carousel { top: 32%; height: 45%; }
 
-/* gift categories: big cut-outs popping out of white rings, two by two */
-.shelf { --d: min(36vw, 156px, 17dvh); position: absolute; left: 0; right: 0; top: calc(28px + 24% + 30px); text-align: center; }
+/* gift categories: one row of four, cut-outs popping out of white rings */
+.shelf { --d: min(19.5vw, 92px); position: absolute; left: 0; right: 0; top: calc(28px + 24% + 30px); text-align: center; }
 .shelf h2 { font-size: 1.3rem; font-weight: 900; text-shadow: 0 3px 6px rgba(20, 0, 4, .7); }
-.cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 0; padding: 0 6px; }
-.toy { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; font-weight: 900; font-size: 1rem; text-shadow: 0 2px 5px rgba(20, 0, 4, .8); transition: scale .15s; }
+.cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; padding: 0 4px; }
+.toy { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; font-weight: 900; font-size: clamp(.7rem, 3.3vw, .9rem); text-shadow: 0 2px 5px rgba(20, 0, 4, .8); transition: scale .15s; }
 .toy[hidden] { display: none; }
 .toy:active { scale: .95; }
-.art { position: relative; width: var(--d); height: var(--d); margin-top: calc(var(--d) * .2); }
+.art { position: relative; width: var(--d); height: var(--d); margin-top: calc(var(--d) * .28); }
 /* the thick rounded white line behind each gift */
-.art::before { content: ""; position: absolute; inset: 0; border: 6px solid #fff; border-radius: 50%; box-shadow: 0 6px 0 #d5ced3, 0 14px 18px rgba(30, 0, 6, .45), inset 0 6px 8px rgba(60, 0, 12, .35); }
+.art::before { content: ""; position: absolute; inset: 0; border: 5px solid #fff; border-radius: 50%; box-shadow: 0 5px 0 #d5ced3, 0 10px 14px rgba(30, 0, 6, .45), inset 0 5px 7px rgba(60, 0, 12, .35); }
 /* each gift is larger than its ring so it breaks out of it */
-.art img { position: absolute; left: 50%; translate: -50% 0; max-width: none; filter: drop-shadow(0 10px 7px rgba(15, 0, 3, .6)); }
-.art .toy-car { width: 128%; bottom: 20%; }
-.art .gingerbread { height: 116%; bottom: 7%; }
-.art .candy { height: 126%; bottom: 3%; rotate: 6deg; }
-/* "More": a full white clay disc carrying a solid clay icon */
-.more .art::before { border: 0; background: #fff; box-shadow: 0 7px 0 #d5ced3, 0 16px 22px rgba(30, 0, 6, .45), inset 7px 8px 14px #fff, inset -9px -11px 18px rgba(90, 60, 80, .24); }
-.more .dots { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8%; }
-.more i { width: 17%; aspect-ratio: 1; border-radius: 50%; background: #e51b36; box-shadow: 0 4px 0 #8d0a1e, 0 7px 8px rgba(60, 0, 12, .35), inset 3px 4px 6px rgba(255, 255, 255, .55), inset -4px -5px 7px rgba(0, 0, 0, .3); }
+.art img { position: absolute; left: 50%; translate: -50% 0; max-width: none; filter: drop-shadow(0 7px 5px rgba(15, 0, 3, .6)); }
+.art .toy-car { width: 126%; bottom: 22%; }
+.art .gingerbread { height: 120%; bottom: 10%; }
+.art .candy { height: 132%; bottom: 5%; rotate: 6deg; }
+/* "More": a full white clay disc carrying four solid clay outlined boxes, two by two */
+.more .art::before { border: 0; background: #fff; box-shadow: 0 5px 0 #d5ced3, 0 12px 16px rgba(30, 0, 6, .45), inset 5px 6px 10px #fff, inset -7px -8px 13px rgba(90, 60, 80, .24); }
+.more .boxes { position: absolute; inset: 25%; display: grid; grid-template: repeat(2, 1fr) / repeat(2, 1fr); gap: 12%; }
+.more i { border: max(3px, calc(var(--d) * .05)) solid #e51b36; border-radius: 30%; box-shadow: 0 2px 0 #8d0a1e, inset 0 2px 0 #8d0a1e, 0 4px 5px rgba(60, 0, 12, .3); }
 @media (prefers-reduced-motion: reduce) { .toy { transition: none; } }
 
 /* two stars hanging down each side, smaller lettering between them */
