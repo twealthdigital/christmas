@@ -59,15 +59,19 @@
 .boxing { position: relative; overflow: hidden; margin-top: 30px; padding: 20px 0 calc(112px + env(safe-area-inset-bottom)); border-radius: 36px 36px 0 0; background: #fff; box-shadow: 0 -8px 16px rgba(30, 0, 6, .35); }
 /* the red snow stays behind the banner and the sack */
 .village .boxing .snow { z-index: 0; }
-.boxing-scene { position: relative; z-index: 1; aspect-ratio: 573 / 250; container-type: inline-size; }
-.boxing-banner { position: absolute; left: 2.3%; top: 17.2%; width: 76.3%; height: 64.8%; display: flex; flex-direction: column; justify-content: center; gap: 1.5cqw; padding: 0 9% 0 4.5cqw; border-radius: 6.5cqw; background: #a80205; box-shadow: 0 6px 0 #5e0002, 0 12px 18px rgba(90, 0, 20, .35), inset 6px 7px 12px rgba(255, 255, 255, .45), inset -8px -10px 16px rgba(0, 0, 0, .3); color: #fff; text-align: left; }
+.boxing-scene { position: relative; z-index: 1; aspect-ratio: 573 / 292; container-type: inline-size; }
+.boxing-banner { position: absolute; left: 2.3%; top: 14%; width: 76.3%; height: 72%; display: flex; flex-direction: column; justify-content: center; gap: 2.4cqw; padding: 0 9% 0 4.5cqw; border-radius: 6.5cqw; background: #a80205; box-shadow: 0 6px 0 #5e0002, 0 12px 18px rgba(90, 0, 20, .35), inset 6px 7px 12px rgba(255, 255, 255, .45), inset -8px -10px 16px rgba(0, 0, 0, .3); color: #fff; text-align: left; }
 .boxing .boxing-banner h2 { font-size: 6.8cqw; font-weight: 900; line-height: 1; white-space: nowrap; text-shadow: 0 3px 0 #5e0002; }
-.boxing-banner h2 small { margin-left: 1cqw; font-size: 3.8cqw; }
+/* the date fills the space beside the text, in a tall slim face */
+@font-face { font-family: "Bebas Neue"; src: url("../assets/fonts/bebas-neue.ttf") format("truetype"); font-display: swap; }
+.boxing-banner .date { position: absolute; top: 50%; right: 10cqw; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; line-height: .85; text-shadow: 0 .8cqw 0 #5e0002; }
+.date b { font-size: 24cqw; font-weight: 400; }
+.date span { font-size: 11cqw; letter-spacing: .08em; }
 .count { display: flex; gap: 1.5cqw; font-size: 4.6cqw; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
 .count b { padding: .9cqw 1.6cqw; border-radius: 2cqw; background: #fff; color: #a80205; }
-.grab { position: relative; align-self: flex-start; margin-top: .5cqw; padding: 1.5cqw 4.5cqw; border-radius: 99px; background: #ffc83d; box-shadow: 0 1cqw 0 #b57d00; color: #4a0001; font-size: 4cqw; font-weight: 900; line-height: 1.1; }
+.grab { position: relative; align-self: flex-start; margin-top: .5cqw; padding: 1.5cqw 3.2cqw; border-radius: 99px; background: #ffc83d; box-shadow: 0 1cqw 0 #b57d00; color: #4a0001; font-size: 3.7cqw; font-weight: 900; line-height: 1.1; }
 /* a taller tap area than the pill on small phones */
 .grab::after { content: ""; position: absolute; inset: -8px 0; }
 .grab:active { translate: 0 .8cqw; box-shadow: none; }
 /* the sack stands over the banner's open end and runs a little off the right edge */
-.boxing-sack { position: absolute; z-index: 1; left: 71.7%; top: 3.6%; height: 88.8%; width: auto; max-width: none; filter: drop-shadow(0 7px 6px rgba(60, 0, 12, .3)); }
+.boxing-sack { position: absolute; z-index: 1; left: 71.7%; top: 8%; height: 81%; width: auto; max-width: none; filter: drop-shadow(0 7px 6px rgba(60, 0, 12, .3)); }
