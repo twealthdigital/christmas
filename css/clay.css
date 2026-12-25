@@ -209,11 +209,3 @@
 @keyframes wave { 20%, 60% { rotate: 9deg; } 40%, 80% { rotate: -9deg; } }
 @keyframes bend { 35% { rotate: -22deg; scale: 1.1 .85; } 65% { rotate: 10deg; scale: .92 1.1; } }
 @keyframes pop-out { from { translate: -16px 18px; scale: 0; opacity: 0; } }
-
-/* bell and sack sit inside matching red clay buttons */
-.village .topbar .round, .village .topbar .round:active { width: 48px; height: 48px; border-radius: 17px; border: 2px solid #fff; background: linear-gradient(160deg, #f4364f, #d0112e); box-shadow: 0 4px 0 #8c0a1f, 0 8px 12px rgba(30, 0, 6, .45), inset 3px 4px 7px rgba(255, 255, 255, .45), inset -4px -5px 9px rgba(90, 0, 15, .45); }
-.village .topbar .round:active { translate: 0 3px; }
-.topbar .round .clay-icon { width: 32px; height: 32px; filter: drop-shadow(0 3px 2px rgba(60, 0, 10, .55)); }
-.village .topbar .round em { top: -5px; right: -5px; border: 2px solid #fff; height: 20px; min-width: 20px; }
-/* red trim on white reads on a red button: give the icons a white edge below */
-.topbar .round .clay-icon > g:first-of-type { stroke: #fff; stroke-width: 1.5; }
