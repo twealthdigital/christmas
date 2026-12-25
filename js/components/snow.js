@@ -1,4 +1,4 @@
-window.startSnow = function (canvas, count = 55, { speed = 1, size = 1 } = {}) {
+window.startSnow = function (canvas, count = 55, { speed = 1, size = 1, color = "rgba(255,255,255,.85)" } = {}) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const ctx = canvas.getContext("2d");
   let w, h, flakes;
@@ -25,7 +25,7 @@ window.startSnow = function (canvas, count = 55, { speed = 1, size = 1 } = {}) {
     const dt = Math.min((now - last) / 1000, 0.05);
     last = now;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "rgba(255,255,255,.85)";
+    ctx.fillStyle = color;
     const visible = Math.round(flakes.length * amount);
     for (let i = 0; i < visible; i++) {
       const f = flakes[i];

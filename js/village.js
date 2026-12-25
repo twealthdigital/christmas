@@ -1,4 +1,5 @@
 startSnow(document.getElementById("snow"), 90);
+startSnow(document.getElementById("red-snow"), 45, { color: "#e51b36" });
 
 // gift categories, placed ahead of the "More" button
 const more = document.getElementById("more");
