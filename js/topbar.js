@@ -128,5 +128,24 @@
     render();
   });
 
+  // request: the big plus lets a child write their own wish
+  const wish = $("wish");
+  document.querySelector(".request").addEventListener("click", () => {
+    show(null);
+    $("wish-text").value = "";
+    wish.showModal();
+  });
+  wish.querySelector(".wish-close").addEventListener("click", () => wish.close());
+  wish.addEventListener("click", (e) => { if (e.target === wish) wish.close(); });
+  $("wish-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = $("wish-text").value.trim();
+    if (!text) { $("wish-text").value = ""; $("wish-form").reportValidity(); return; }
+    if (!sack.includes(text)) sack.push(text);
+    const flight = fly(wish.querySelector("img")); // measured before the box closes
+    wish.close();
+    flight.then(render);
+  });
+
   render();
 })();

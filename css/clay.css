@@ -229,3 +229,19 @@
 .village .drop[hidden] { opacity: 0; translate: 0 -16px; scale: .9 .7; pointer-events: none; }
 @starting-style { .village .drop:not([hidden]) { opacity: 0; translate: 0 -16px; scale: .9 .7; } }
 @media (prefers-reduced-motion: reduce) { .village .drop { transition: none; } }
+
+/* wish box opened by the plus */
+.wish { width: min(320px, calc(100% - 40px)); margin: 13dvh auto auto; padding: 0; overflow: visible; border: 0; border-radius: 34px; background: #fff; color: #2b0208; box-shadow: 0 7px 0 #d5ced3, 0 22px 40px rgba(30, 0, 6, .55), inset -6px -8px 14px rgba(175, 20, 60, .14); }
+.wish::backdrop { background: rgba(50, 0, 10, .6); }
+.wish[open] { animation: wish-in .45s cubic-bezier(.3, 1.4, .5, 1); }
+.wish form { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 20px 24px; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
+.wish img { width: 92px; height: 92px; object-fit: contain; }
+.wish h2 { color: #d8132f; font-size: 1.25rem; text-align: center; }
+.wish textarea { width: 100%; padding: 14px 16px; border: 0; border-radius: 22px; resize: none; font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.4; color: #2b0208; background: #ffeef1; box-shadow: inset 4px 5px 9px rgba(150, 20, 50, .25), inset -4px -4px 8px #fff; }
+.wish textarea:focus-visible { outline: 3px solid #ffc83d; }
+.wish-send { width: 100%; min-height: 50px; border: 0; border-radius: 20px; background: #e51b36; color: #fff; font-family: inherit; font-size: 1rem; font-weight: 900; box-shadow: 0 5px 0 #8d0a1e, inset 4px 5px 9px rgba(255, 255, 255, .4), inset -5px -7px 11px rgba(0, 0, 0, .22); }
+.wish-send:active { translate: 0 3px; }
+.wish-close { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #ffeef1; color: #d8132f; font-size: 1.4rem; font-weight: 900; }
+.village .drop li { overflow-wrap: anywhere; }
+@keyframes wish-in { from { opacity: 0; translate: 0 40px; scale: .8; } }
+@media (prefers-reduced-motion: reduce) { .wish[open] { animation: none; } }
