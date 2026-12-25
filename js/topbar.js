@@ -1,4 +1,4 @@
-/* search, notifications and Santa's sack (uses toys and say from village.js) */
+/* search, notifications and Santa's sack (uses toys from village.js) */
 (() => {
   const $ = (id) => document.getElementById(id);
   const panels = [[$("bell"), $("notes")], [$("sack"), $("bag")]];
@@ -25,7 +25,7 @@
   $("query").addEventListener("input", find);
   $("search").addEventListener("submit", (e) => {
     e.preventDefault();
-    if (!find()) say("No gift with that name yet");
+    find();
     $("query").blur();
   });
 
@@ -63,7 +63,6 @@
     if (!toy) return;
     const name = toy.dataset.name;
     if (!sack.includes(name)) sack.push(name);
-    say(`${name} added to your sack 🎁`);
     render();
   });
 

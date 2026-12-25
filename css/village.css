@@ -33,8 +33,6 @@
 .panel p { font-size: 1.7rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 .panel div { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: .8rem; font-weight: 700; }
 .panel div img { width: 28px; height: 28px; }
-.village .toast { max-width: 92%; white-space: normal; width: max-content; text-align: center; top: 40%; }
-.village .toast:not(.show) { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 .card.s0 img, .card.s4 img { opacity: 0; }
 /* short phones: tighter text so long names fit */
@@ -44,3 +42,10 @@
   .details span { font-size: .72rem; }
   .details small { display: none; }
 }
+
+/* the page scrolls down to Father Christmas resting on his fluffy banner */
+.village .stage { overflow: hidden auto; scrollbar-width: none; }
+.nice { display: flex; flex-direction: column; align-items: center; margin-top: 18px; padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+/* pulled down so his sleeves sink into the top of the fur */
+.nice-santa { position: relative; z-index: 1; width: min(60%, 250px); height: auto; margin-bottom: -7%; filter: drop-shadow(0 5px 5px rgba(30, 0, 6, .4)); }
+.nice-banner { width: 94%; height: auto; filter: drop-shadow(0 9px 10px rgba(30, 0, 6, .5)); }
