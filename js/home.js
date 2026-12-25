@@ -1,8 +1,3 @@
-// for testing: reload goes back to the load screen (delete these 3 lines later)
-if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
-  location.replace("onboarding.html");
-}
-
 const snow = startSnow(document.getElementById("snow"), 320, { speed: 1.9, size: 1.15 });
 const home = document.querySelector(".home");
 
