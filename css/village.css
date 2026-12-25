@@ -60,11 +60,11 @@
 /* the red snow stays behind the banner and the sack */
 .village .boxing .snow { z-index: 0; }
 .boxing-scene { position: relative; z-index: 1; aspect-ratio: 573 / 292; container-type: inline-size; }
-.boxing-banner { position: absolute; left: 2.3%; top: 14%; width: 76.3%; height: 72%; display: flex; flex-direction: column; justify-content: center; gap: 2.4cqw; padding: 0 9% 0 4.5cqw; border-radius: 6.5cqw; background: #a80205; box-shadow: 0 6px 0 #5e0002, 0 12px 18px rgba(90, 0, 20, .35), inset 6px 7px 12px rgba(255, 255, 255, .45), inset -8px -10px 16px rgba(0, 0, 0, .3); color: #fff; text-align: left; }
+.boxing-banner { position: absolute; left: 2.3%; top: 14%; width: 90%; height: 72%; display: flex; flex-direction: column; justify-content: center; gap: 2.4cqw; padding: 0 9% 0 4.5cqw; border-radius: 6.5cqw; background: #a80205; box-shadow: 0 6px 0 #5e0002, 0 12px 18px rgba(90, 0, 20, .35), inset 6px 7px 12px rgba(255, 255, 255, .45), inset -8px -10px 16px rgba(0, 0, 0, .3); color: #fff; text-align: left; }
 .boxing .boxing-banner h2 { font-size: 6.8cqw; font-weight: 900; line-height: 1; white-space: nowrap; text-shadow: 0 3px 0 #5e0002; }
 /* the date fills the space beside the text, in a tall slim face */
 @font-face { font-family: "Bebas Neue"; src: url("../assets/fonts/bebas-neue.ttf") format("truetype"); font-display: swap; }
-.boxing-banner .date { position: absolute; top: 50%; right: 10cqw; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; line-height: .85; text-shadow: 0 .8cqw 0 #5e0002; }
+.boxing-banner .date { position: absolute; top: 50%; right: 23.7cqw; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; font-family: "Bebas Neue", "Oswald", "Arial Narrow", sans-serif; line-height: .85; text-shadow: 0 .8cqw 0 #5e0002; }
 .date b { font-size: 24cqw; font-weight: 400; }
 .date span { font-size: 11cqw; letter-spacing: .08em; }
 .count { display: flex; gap: 1.5cqw; font-size: 4.6cqw; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
