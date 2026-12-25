@@ -89,3 +89,11 @@
 .gift-bar button { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #a80205; color: #fff; font-size: 1.4rem; font-weight: 900; line-height: 1; box-shadow: inset 2px 3px 6px rgba(255, 255, 255, .45), inset -3px -4px 7px rgba(0, 0, 0, .3); }
 .gift-bar button:active { translate: 0 2px; }
 .gift-bar button:focus-visible { outline: 3px solid #ffc83d; }
+
+/* gifts: plain white section (above the falling snow), red name bars, white buttons with a red plus */
+.gifts { position: relative; z-index: 7; }
+.gifts h2 { color: #e51b36; }
+.gift-bar { background: #e51b36; box-shadow: 0 5px 0 #8d0a1e, 0 10px 14px rgba(90, 0, 20, .25), inset 3px 4px 8px rgba(255, 255, 255, .35), inset -4px -5px 9px rgba(0, 0, 0, .22); }
+.gift-bar span { color: #fff; }
+.gift-bar button { background: #fff; color: #e51b36; font-size: 1.7rem; box-shadow: 0 3px 0 #d5ced3, inset -2px -3px 6px rgba(168, 2, 5, .16); }
+.gift-bar button:focus-visible { outline-color: #fff; outline-offset: -5px; }
