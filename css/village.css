@@ -97,3 +97,29 @@
 .gift-bar span { color: #fff; }
 .gift-bar button { background: #fff; color: #e51b36; font-size: 1.7rem; box-shadow: 0 3px 0 #d5ced3, inset -2px -3px 6px rgba(168, 2, 5, .16); }
 .gift-bar button:focus-visible { outline-color: #fff; outline-offset: -5px; }
+
+/* the heading stays flat (.shelf h2 would otherwise give it a shadow) */
+.shelf .gifts h2 { text-shadow: none; }
+
+/* add button: sits over the bar's right end so it can grow and stretch freely */
+.gift-bar { position: relative; min-height: 48px; padding-right: 48px; }
+.gift-bar button { position: absolute; right: 4px; top: 4px; z-index: 1; overflow: hidden; border-radius: 99px; transition: width .35s cubic-bezier(.3, 1.3, .5, 1), scale .25s cubic-bezier(.3, 1.6, .5, 1); }
+.gift-bar button i, .gift-bar button b { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; transition: opacity .2s, scale .25s; }
+.gift-bar button b { font-size: .85rem; white-space: nowrap; opacity: 0; }
+.gift-bar button .spin { inset: 9px; border: 4px solid #ffd0d6; border-top-color: #e51b36; border-radius: 50%; opacity: 0; animation: spin .7s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+/* bigger than the red bar, with a bigger plus */
+@media (hover: hover) {
+  .gift-bar button:not([data-state]):hover { scale: 1.4; }
+  .gift-bar button:not([data-state]):hover .plus { scale: 1.25; }
+}
+.gift-bar button:not([data-state]):focus-visible { scale: 1.4; }
+.gift-bar button:not([data-state]):focus-visible .plus { scale: 1.25; }
+.gift-bar button[data-state="loading"] .plus { opacity: 0; }
+.gift-bar button[data-state="loading"] .spin { opacity: 1; }
+.gift-bar button[data-state="rolling"] { animation: roll .6s ease-in-out; }
+@keyframes roll { 50% { translate: -34px 0; rotate: -360deg; } 100% { translate: 0; rotate: -720deg; } }
+.gift-bar button[data-state="added"] { width: calc(100% - 8px); }
+.gift-bar button[data-state="added"] .plus { opacity: 0; }
+.gift-bar button[data-state="added"] b { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .gift-bar button, .gift-bar button i { transition: none; animation: none !important; } }
