@@ -81,13 +81,46 @@
     delete button.dataset.state;
   }
 
+  // a copy of the product swings out along a "C" and drops into the sack
+  async function fly(image) {
+    if (!image || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const app = document.querySelector(".village");
+    const bar = app.querySelector(".topbar");
+    // where the sack will be once the header is back, if it had slid away
+    const slid = bar.getBoundingClientRect().top - app.getBoundingClientRect().top;
+    app.classList.remove("bar-hidden");
+    const from = image.getBoundingClientRect();
+    const to = $("sack").getBoundingClientRect();
+    const start = [from.left + from.width / 2, from.top + from.height / 2];
+    const end = [to.left + to.width / 2, to.top - slid + to.height / 2];
+    // both control points sit to the left, which bends the path into a C
+    const left = Math.max(app.getBoundingClientRect().left - 30, Math.min(start[0], end[0]) - 190);
+    const points = [start, [left, start[1] - 10], [left, end[1] + 10], end];
+    const frames = Array.from({ length: 31 }, (_, i) => {
+      const t = i / 30, u = 1 - t;
+      const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+      const [x, y] = [0, 1].map((axis) => points.reduce((sum, p, n) => sum + p[axis] * w[n], 0));
+      return { translate: `${x - start[0]}px ${y - start[1]}px`, scale: 1 - 0.75 * t * t, rotate: `${-25 * Math.sin(Math.PI * t)}deg` };
+    });
+    const copy = image.cloneNode();
+    copy.removeAttribute("class");
+    copy.alt = "";
+    copy.style.cssText = `position:fixed;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;max-width:none;margin:0;translate:none;object-fit:contain;z-index:50;pointer-events:none;filter:drop-shadow(0 10px 8px rgba(20,0,4,.45))`;
+    document.body.append(copy);
+    await copy.animate(frames, { duration: 950, easing: "cubic-bezier(.45, .05, .35, 1)", fill: "forwards" }).finished;
+    copy.remove();
+    // the sack gives a little gulp
+    $("sack").animate([{ scale: 1 }, { scale: "1.3 .8" }, { scale: ".9 1.15" }, { scale: 1 }], { duration: 420 });
+  }
+
   $("shelf").addEventListener("click", (e) => {
     const picked = e.target.closest(".toy[data-name], .gift button");
     if (!picked) return;
     const name = picked.dataset.name || picked.closest(".gift").dataset.gift;
     if (!sack.includes(name)) sack.push(name);
-    render();
+    const image = (picked.closest(".gift") || picked).querySelector("img");
     if (picked.matches(".gift button")) animate(picked);
+    fly(image).then(render); // the number changes as the product lands
   });
 
   $("grab").addEventListener("click", () => {
