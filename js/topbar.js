@@ -20,7 +20,9 @@
   function find() {
     const text = $("query").value.trim().toLowerCase();
     toys.forEach((toy) => { toy.hidden = !toy.dataset.name.toLowerCase().includes(text); });
-    return toys.some((toy) => !toy.hidden);
+    const gifts = [...document.querySelectorAll(".gift")];
+    gifts.forEach((gift) => { gift.hidden = !gift.dataset.gift.toLowerCase().includes(text); });
+    return [...toys, ...gifts].some((el) => !el.hidden);
   }
   $("query").addEventListener("input", find);
   $("search").addEventListener("submit", (e) => {
@@ -57,13 +59,19 @@
       empty.textContent = "Your sack is empty. Tap a gift to add it.";
       $("bag-list").append(empty);
     }
+    document.querySelectorAll(".gift").forEach((gift) => {
+      const added = sack.includes(gift.dataset.gift);
+      const button = gift.querySelector("button");
+      button.textContent = added ? "✓" : "+";
+      button.setAttribute("aria-label", `${added ? "Added" : "Add"} ${gift.dataset.gift}`);
+    });
     $("grab").textContent = sack.includes(PRESENT) ? "It’s in your sack ✓" : "Grab a present";
   }
 
   $("shelf").addEventListener("click", (e) => {
-    const toy = e.target.closest(".toy[data-name]");
-    if (!toy) return;
-    const name = toy.dataset.name;
+    const picked = e.target.closest(".toy[data-name], .gift button");
+    if (!picked) return;
+    const name = picked.dataset.name || picked.closest(".gift").dataset.gift;
     if (!sack.includes(name)) sack.push(name);
     render();
   });
