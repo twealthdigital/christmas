@@ -1,14 +1,25 @@
 /* bottom navigation: a white bar floating above the bottom edge, one pill slides to the active tab */
-.nav { position: absolute; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; height: 62px; padding: 0 8px; background: #fff; border-radius: 31px; box-shadow: 0 6px 0 #d5ced3, 0 14px 22px rgba(30, 0, 6, .5), inset 0 4px 8px #fff; }
-.nav-row { --i: 0; position: relative; display: flex; height: 62px; }
-/* the active tab is 2 units wide and the others 1, so five units in all */
-.nav-pill { position: absolute; top: 9px; bottom: 9px; left: 0; width: 40%; translate: calc(var(--i) * 50%) 0; border-radius: 22px; background: #ffe1e6; box-shadow: inset 4px 5px 8px #fff, inset -5px -6px 10px rgba(175, 20, 60, .2), 0 4px 8px rgba(120, 0, 30, .2); transition: translate .45s cubic-bezier(.45, 0, .2, 1); }
+.nav { position: absolute; left: 10px; right: 10px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 8; height: 62px; padding: 0 6px; }
+/* the white bar is drawn behind the tabs, in three pieces, so the middle can dip round the request button */
+.nav-bg { position: absolute; inset: 0; display: flex; filter: drop-shadow(0 6px 0 #d5ced3) drop-shadow(0 8px 9px rgba(30, 0, 6, .45)); }
+.nav-bg i { flex: 1; background: #fff; }
+.nav-bg i:first-child { border-radius: 31px 0 0 31px; margin-right: -1px; }
+.nav-bg i:last-child { border-radius: 0 31px 31px 0; margin-left: -1px; }
+.nav-bg svg { flex: none; width: 116px; height: 62px; fill: #fff; }
+.nav-row { --gap: 76px; --half: calc((100% - var(--gap)) / 2); position: relative; display: flex; height: 62px; }
+.nav-half { flex: 1 1 0; min-width: 0; display: flex; }
+.nav-gap { flex: none; width: var(--gap); }
+/* in its half, the active tab takes 2.7 parts and its neighbour 1 */
+.nav-pill { position: absolute; top: 9px; bottom: 9px; left: 0; width: calc(var(--half) * .73); border-radius: 22px; transition: left .45s cubic-bezier(.45, 0, .2, 1); }
+.nav-row[data-at="1"] .nav-pill { left: calc(var(--half) * .27); }
+.nav-row[data-at="2"] .nav-pill { left: calc(var(--half) + var(--gap)); }
+.nav-row[data-at="3"] .nav-pill { left: calc(var(--half) * 1.27 + var(--gap)); }
 .nav button { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; transition: flex-grow .45s cubic-bezier(.45, 0, .2, 1); }
-.nav button[aria-current] { flex-grow: 2; }
+.nav button[aria-current] { flex-grow: 2.7; }
 .nav button:focus-visible { outline: 3px solid var(--red); outline-offset: -5px; border-radius: 22px; }
-.nav svg { flex: none; width: 30px; height: 30px; fill: url(#nav-red); filter: drop-shadow(0 3px 0 #8d0a1e) drop-shadow(0 4px 3px rgba(60, 0, 12, .35)); transition: scale .2s; }
-.nav span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; color: var(--red-deep); font-weight: 900; font-size: .9rem; transition: max-width .45s, margin .45s, opacity .2s; }
-.nav button[aria-current] span { max-width: 6em; margin-left: 8px; opacity: 1; }
+.nav-row svg { flex: none; width: 27px; height: 27px; fill: url(#nav-red); filter: drop-shadow(0 3px 0 #8d0a1e) drop-shadow(0 4px 3px rgba(60, 0, 12, .35)); transition: scale .2s; }
+.nav span { max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; color: var(--red-deep); font-weight: 900; font-size: .8rem; transition: max-width .45s, margin .45s, opacity .2s; }
+.nav button[aria-current] span { max-width: 6em; margin-left: 5px; opacity: 1; }
 .nav button:active svg { scale: .88; }
 
 /* gifts grow when pointed at, pressed or focused */
@@ -20,10 +31,21 @@
 }
 .toy:active .art img, .toy:focus-visible .art img { scale: 1.18; }
 
-@media (prefers-reduced-motion: reduce) { .nav-pill, .nav button, .nav span, .nav svg, .art img, .more .art { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-pill, .nav button, .nav span, .nav svg, .nav .request, .art img, .more .art { transition: none; } }
 
 /* red clay pill, with a white icon and name on it */
 .nav-pill { background: #e51b36; box-shadow: inset 4px 5px 9px rgba(255, 255, 255, .45), inset -5px -7px 11px rgba(0, 0, 0, .28), 0 4px 8px rgba(120, 0, 30, .35); }
 .nav button[aria-current] svg { fill: #fff; filter: drop-shadow(0 2px 1px rgba(90, 0, 18, .65)); }
 .nav span { color: #fff; }
 .nav button[aria-current]:focus-visible { outline-color: var(--night); }
+
+/* request: a big red plus on a white tile, sitting in the dip. It never expands */
+.nav .request { position: absolute; left: 50%; top: -30px; translate: -50% 0; flex: none; width: 56px; height: 56px; border-radius: 19px; background: #fff; box-shadow: 0 5px 0 #d5ced3, 0 9px 14px rgba(30, 0, 6, .45), inset 0 -4px 8px rgba(175, 20, 60, .1); }
+.nav .request svg { width: 34px; height: 34px; fill: none; stroke: #e51b36; stroke-width: 4.5; stroke-linecap: round; filter: drop-shadow(0 2px 0 #8d0a1e); transition: scale .2s; }
+.nav .request:active svg { scale: .85; }
+.nav .request:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 19px; }
+@media (max-width: 359px) {
+  .nav-row { --gap: 66px; }
+  .nav-row svg { width: 24px; height: 24px; }
+  .nav span { font-size: .72rem; }
+}

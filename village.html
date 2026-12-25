@@ -104,8 +104,14 @@
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
         <defs><linearGradient id="nav-red" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#ff6373"/><stop offset=".5" stop-color="#e51b36"/><stop offset="1" stop-color="#b30b24"/></linearGradient></defs>
       </svg>
-      <div class="nav-row">
+      <div class="nav-bg" aria-hidden="true">
+        <i></i>
+        <svg viewBox="0 0 116 62"><path d="M0 0C16 0 20 5 23 17C28 35 41 44 58 44S88 35 93 17C96 5 100 0 116 0V62H0Z"/></svg>
+        <i></i>
+      </div>
+      <div class="nav-row" data-at="0">
         <i class="nav-pill" aria-hidden="true"></i>
+        <div class="nav-half">
         <button type="button" data-tab="home" aria-current="page" aria-label="Home">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.4 2.9a2.5 2.5 0 0 1 3.2 0l7 5.9a3 3 0 0 1 1 2.3V18a3 3 0 0 1-3 3h-3v-5a2.5 2.5 0 0 0-5 0v5h-5.2a3 3 0 0 1-3-3v-6.900a3 3 0 0 1 1-2.300z"/></svg>
           <span>Home</span>
@@ -114,6 +120,9 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 2C10 2 11.3 4 12 5.6 12.7 4 14 2 16.5 2a2.8 2.8 0 0 1 2.3 4.500H20a2 2 0 0 1 2 2V10a1 1 0 0 1-1 1h-7.800V6.500h-2.4V11H3a1 1 0 0 1-1-1V8.500a2 2 0 0 1 2-2h1.200A2.800 2.800 0 0 1 7.500 2zM3.500 12.500h7.300V22H6a2.500 2.500 0 0 1-2.500-2.500zm9.700 0h7.300v7A2.500 2.500 0 0 1 18 22h-4.800z"/></svg>
           <span>Gifts</span>
         </button>
+        </div>
+        <i class="nav-gap" aria-hidden="true"></i>
+        <div class="nav-half">
         <button type="button" data-tab="wishlist" aria-label="Wishlist">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 1.500h10a1.500 1.500 0 0 1 1.500 1.500v2.500A1.500 1.500 0 0 1 17 7H7a1.500 1.500 0 0 1-1.500-1.500V3A1.500 1.500 0 0 1 7 1.500zM7 8.300h10V14c0 1.700-.7 3-2 4l-4.500 3.500c-2 1.500-4.800 1.200-6.200-.800s-1-4.700 1-6.200L7 13z"/></svg>
           <span>Wishlist</span>
@@ -122,7 +131,11 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M12 13.500c5 0 8.500 3 8.500 6a2.500 2.500 0 0 1-2.500 2.500H6a2.500 2.500 0 0 1-2.500-2.500c0-3 3.500-6 8.500-6z"/></svg>
           <span>Me</span>
         </button>
+        </div>
       </div>
+      <button class="request" id="request" type="button" aria-label="Request">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+      </button>
     </nav>
 
     <div class="toast" id="toast" role="status"></div>

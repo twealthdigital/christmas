@@ -1,12 +1,12 @@
 /* bottom navigation: slide the pill to the tapped tab (uses say from village.js) */
 (() => {
   const row = document.querySelector(".nav-row");
-  const tabs = [...row.querySelectorAll("button")];
+  const tabs = [...row.querySelectorAll("button[data-tab]")];
 
   tabs.forEach((tab, i) => tab.addEventListener("click", (e) => {
     tabs.forEach((t) => t.removeAttribute("aria-current"));
     tab.setAttribute("aria-current", "page");
-    row.style.setProperty("--i", i);
+    row.dataset.at = i;
 
     const name = tab.dataset.tab;
     if (name === "wishlist") {
@@ -20,4 +20,6 @@
       say(`Hi ${kid || "there"}, you're on the nice list 🎄`);
     }
   }));
+
+  document.getElementById("request").addEventListener("click", () => say("Requests are coming soon 🎁"));
 })();
