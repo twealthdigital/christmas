@@ -67,22 +67,22 @@
     <section class="drop" id="notes" aria-label="Notifications" hidden>
       <h2>Notifications</h2>
       <ul>
-        <li>Santa is packing your gift 🎅</li>
-        <li>Leave cookies and milk out for him 🍪</li>
+        <li><img src="assets/images/gifts/santa.webp" alt=""><span>Santa is packing your gift<small>He is busy at the North Pole</small></span></li>
+        <li><img src="assets/images/gifts/gingerbread.webp" alt=""><span>Leave cookies and milk<small>Put them out for him tonight</small></span></li>
       </ul>
     </section>
     <section class="drop" id="bag" aria-label="Santa's sack" hidden>
-      <h2>Santa’s sack</h2>
+      <h2>Santa’s sack <b id="bag-total"></b></h2>
       <ul id="bag-list"></ul>
     </section>
 
     <dialog class="wish" id="wish" aria-labelledby="wish-title">
+      <img class="wish-lights" src="assets/images/garland.webp" alt="">
       <form id="wish-form">
         <button class="wish-close" type="button" aria-label="Close">×</button>
-        <img src="assets/images/gifts/santa.webp" alt="">
-        <h2 id="wish-title">What do you wish for?</h2>
-        <textarea id="wish-text" rows="3" maxlength="120" placeholder="I want…" aria-label="Write your wish" required autofocus></textarea>
-        <button class="wish-send" type="submit">Send to Santa</button>
+        <h2 id="wish-title">Make a request from Santa</h2>
+        <textarea id="wish-text" rows="3" maxlength="120" placeholder="I want…" aria-label="Write what you want from Santa" required autofocus></textarea>
+        <button class="wish-send" id="wish-send" type="submit" aria-live="polite">Make request</button>
       </form>
     </dialog>
 

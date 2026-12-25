@@ -36,9 +36,17 @@
   let sack = [];
   try { sack = JSON.parse(sessionStorage.getItem("sack")) || []; } catch {}
 
+  // the picture of a gift, taken from where it was picked
+  function art(name) {
+    const gift = [...document.querySelectorAll(".gift")].find((el) => el.dataset.gift === name);
+    const found = gift || toys.find((toy) => toy.dataset.name === name);
+    return found?.querySelector("img")?.src || "assets/images/gift-sack.webp";
+  }
+
   function render() {
     try { sessionStorage.setItem("sack", JSON.stringify(sack)); } catch {}
     $("bag-count").textContent = sack.length;
+    $("bag-total").textContent = sack.length || "";
     $("bag-count").hidden = !sack.length;
     $("bag-list").replaceChildren(...sack.map((name) => {
       const item = document.createElement("li");
@@ -51,12 +59,18 @@
         sack = sack.filter((n) => n !== name);
         render();
       });
-      item.append(name, remove);
+      const picture = document.createElement("img");
+      picture.src = art(name);
+      picture.alt = "";
+      const label = document.createElement("span");
+      label.textContent = name;
+      item.append(picture, label, remove);
       return item;
     }));
     if (!sack.length) {
       const empty = document.createElement("li");
-      empty.textContent = "Your sack is empty. Tap a gift to add it.";
+      empty.className = "empty";
+      empty.innerHTML = '<img src="assets/images/gift-sack.webp" alt=""><span>Your sack is empty<small>Tap a gift to add it</small></span>';
       $("bag-list").append(empty);
     }
     document.querySelectorAll(".gift").forEach((gift) => {
@@ -128,23 +142,28 @@
     render();
   });
 
-  // request: the big plus lets a child write their own wish
-  const wish = $("wish");
+  // request: the big plus lets a child ask Santa for something (kept apart from the sack)
+  const wish = $("wish"), text = $("wish-text"), send = $("wish-send");
+  function ready() {
+    send.textContent = "Make request";
+    send.classList.remove("done");
+    send.disabled = false;
+  }
   document.querySelector(".request").addEventListener("click", () => {
     show(null);
-    $("wish-text").value = "";
+    text.value = "";
+    ready();
     wish.showModal();
   });
   wish.querySelector(".wish-close").addEventListener("click", () => wish.close());
   wish.addEventListener("click", (e) => { if (e.target === wish) wish.close(); });
+  text.addEventListener("input", ready);
   $("wish-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const text = $("wish-text").value.trim();
-    if (!text) { $("wish-text").value = ""; $("wish-form").reportValidity(); return; }
-    if (!sack.includes(text)) sack.push(text);
-    const flight = fly(wish.querySelector("img")); // measured before the box closes
-    wish.close();
-    flight.then(render);
+    if (!text.value.trim()) { text.value = ""; $("wish-form").reportValidity(); return; }
+    send.textContent = "Requested";
+    send.classList.add("done");
+    send.disabled = true;
   });
 
   render();

@@ -235,7 +235,6 @@
 .wish::backdrop { background: rgba(50, 0, 10, .6); }
 .wish[open] { animation: wish-in .45s cubic-bezier(.3, 1.4, .5, 1); }
 .wish form { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px 20px 24px; font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; }
-.wish img { width: 92px; height: 92px; object-fit: contain; }
 .wish h2 { color: #d8132f; font-size: 1.25rem; text-align: center; }
 .wish textarea { width: 100%; padding: 14px 16px; border: 0; border-radius: 22px; resize: none; font-family: inherit; font-size: 1rem; font-weight: 700; line-height: 1.4; color: #2b0208; background: #ffeef1; box-shadow: inset 4px 5px 9px rgba(150, 20, 50, .25), inset -4px -4px 8px #fff; }
 .wish textarea:focus-visible { outline: 3px solid #ffc83d; }
@@ -245,3 +244,27 @@
 .village .drop li { overflow-wrap: anywhere; }
 @keyframes wish-in { from { opacity: 0; translate: 0 40px; scale: .8; } }
 @media (prefers-reduced-motion: reduce) { .wish[open] { animation: none; } }
+
+/* sack and notifications: pictures, and rows that slide in one by one */
+.village .drop li { justify-content: flex-start; gap: 10px; }
+.drop li img { flex: none; width: 52px; height: 52px; padding: 4px; object-fit: contain; border-radius: 15px; background: #ffeef1; box-shadow: inset 3px 4px 7px rgba(150, 20, 50, .18); }
+.drop li span { flex: 1; min-width: 0; }
+.drop li small { display: block; color: #9b4a57; font-size: .72rem; font-weight: 600; }
+.drop h2 b { display: inline-block; min-width: 24px; margin-left: 4px; padding: 0 6px; border-radius: 99px; background: #fff; color: #d8132f; font-size: .8rem; line-height: 24px; text-align: center; text-shadow: none; vertical-align: 2px; }
+.drop h2 b:empty { display: none; }
+.drop:not([hidden]) li { animation: row-in .45s .12s cubic-bezier(.3, 1.4, .5, 1) backwards; }
+.drop:not([hidden]) li:nth-child(2) { animation-delay: .2s; }
+.drop:not([hidden]) li:nth-child(n+3) { animation-delay: .28s; }
+.drop:not([hidden]) li img { animation: bob 1.8s .6s ease-in-out infinite; }
+@keyframes row-in { from { opacity: 0; translate: 30px 0; scale: .9; } }
+@keyframes bob { 50% { translate: 0 -3px; rotate: 4deg; } }
+
+/* request box: lights across the top, button that shrinks once sent */
+.wish { overflow: hidden; }
+.wish-lights { display: block; width: 100%; height: auto; animation: hang-glow 1.4s ease-in-out infinite alternate; }
+.wish form { padding-top: 4px; }
+.wish-close { top: auto; position: static; order: 9; width: auto; height: auto; padding: 4px 14px; background: none; font-size: 0; }
+.wish-close::after { content: "Close"; font-size: .9rem; }
+.wish-send { transition: width .45s cubic-bezier(.3, 1.4, .5, 1), background-color .3s; }
+.wish-send.done { width: 150px; background: #14803c; box-shadow: 0 5px 0 #0b5225, inset 4px 5px 9px rgba(255, 255, 255, .4), inset -5px -7px 11px rgba(0, 0, 0, .22); }
+@media (prefers-reduced-motion: reduce) { .drop:not([hidden]) li, .drop:not([hidden]) li img, .wish-lights { animation: none; } .wish-send { transition: none; } }
