@@ -209,3 +209,15 @@
 @keyframes wave { 20%, 60% { rotate: 9deg; } 40%, 80% { rotate: -9deg; } }
 @keyframes bend { 35% { rotate: -22deg; scale: 1.1 .85; } 65% { rotate: 10deg; scale: .92 1.1; } }
 @keyframes pop-out { from { translate: -16px 18px; scale: 0; opacity: 0; } }
+
+/* notification and sack dropdowns: red clay panels with white content cards */
+.village .drop { top: calc(var(--bar) + 8px); width: min(290px, calc(100% - 16px)); max-height: none; overflow: visible; padding: 14px 12px 18px; border: 2px solid #fff; border-radius: 26px; background: linear-gradient(165deg, #ee2f48, #c10c2a); color: #2b0208; box-shadow: 0 6px 0 #84081c, 0 18px 28px rgba(30, 0, 6, .55), inset 4px 5px 10px rgba(255, 255, 255, .3), inset -5px -7px 12px rgba(80, 0, 14, .4); }
+/* pointer up to the icon that opened it */
+.village .drop::before { content: ""; position: absolute; top: -10px; width: 16px; height: 16px; rotate: 45deg; border: solid #fff; border-width: 2px 0 0 2px; border-radius: 4px 0 0; background: #ee2f48; }
+#notes::before { left: 14px; }
+#bag::before { right: 14px; }
+.village .drop h2 { margin: 0 4px 10px; color: #fff; font-size: 1.05rem; text-shadow: 0 2px 2px rgba(80, 0, 12, .5); }
+.village .drop ul { max-height: 42dvh; overflow-y: auto; padding: 0 2px 4px; }
+.village .drop li, .village .drop li:first-child { margin-top: 9px; min-height: 48px; padding: 8px 10px 8px 14px; border: 0; border-radius: 17px; background: #fff; box-shadow: 0 3px 0 #e3a9b3, inset -3px -4px 8px rgba(160, 20, 50, .14); line-height: 1.3; }
+.village .drop li:first-child { margin-top: 0; }
+.village .drop li button { flex: none; min-height: 34px; padding: 0 12px; border-radius: 12px; background: #d8132f; color: #fff; font-size: .75rem; text-decoration: none; box-shadow: 0 3px 0 #84081c; }
