@@ -9,6 +9,15 @@
     row.dataset.at = i;
 
     const name = tab.dataset.tab;
+
+    // Gifts scrolls the page to the gift section, Home back to the top
+    if (name === "gifts" || name === "home") {
+      const stage = document.querySelector(".stage");
+      const gifts = document.querySelector(".gifts");
+      const top = name === "home" ? 0 : stage.scrollTop + gifts.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      stage.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
+    }
     if (name === "wishlist") {
       e.stopPropagation();
       document.getElementById("sack").click();
